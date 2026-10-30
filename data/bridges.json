@@ -3734,8 +3734,8 @@
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
-    "last_reviewed_at": "2026-08-29",
-    "last_verified_at": "2026-08-29",
+    "last_reviewed_at": "2026-10-30",
+    "last_verified_at": "2026-10-30",
     "end_date": null,
     "end_date_precision": "unknown",
     "terminal_reason": null,
@@ -3772,7 +3772,7 @@
       "Arbitrum One"
     ],
     "brand_history_notes": "This record preserves the native/canonical Ethereum ↔ Arbitrum One bridge lineage across interface and protocol upgrades unless first-party evidence establishes a distinct successor bridge product.",
-    "notes": "The 2021 contemporaneous Offchain Labs launch post is retained in review notes but is not added as canonical evidence because it is Medium-hosted and unarchived. Durable first-party Arbitrum-hosted sources support the launch date and current native-bridge identity. No incident is inferred."
+    "notes": "The 2021 contemporaneous Offchain Labs launch post is retained in review notes but is not added as canonical evidence because it is Medium-hosted and unarchived. Durable first-party Arbitrum-hosted sources support the launch date and current native-bridge identity. No incident is inferred. 2026-10-30: Security Council used a temporary Ethereum Inbox upgrade and cross-chain override to isolate Binance-incident-linked ETH and ARB in Arbitrum DAO custody. Bridge contracts were not reported exploited, regular applications unaffected; no service-shutdown or customer-recovery inference."
   },
   {
     "id": "bir_bridge_000068",
