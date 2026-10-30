@@ -8988,8 +8988,8 @@
     "source_count": 2,
     "sort_order": 40,
     "amount_text": "8,425 ETH and 74,559,805.2 ARB isolated (not bridge losses)",
-    "recovered_amount_text": "Assets held by Arbitrum DAO, not verified victim reimbursements",
-    "reimbursement_status": "unknown",
+    "recovered_amount_text": null,
+    "reimbursement_status": "not_applicable",
     "restart_status": "not_applicable",
     "affected_chains": [
       "ethereum",
@@ -8999,7 +8999,7 @@
       "eth",
       "arb"
     ],
-    "notes": "Source-backed operator response using bridge/interoperability infrastructure. Binance wallet incident remains external; incident_id intentionally null. Not an Arbitrum exploit, insolvency or user-asset recovery outcome.",
+    "notes": "Source-backed operator response using bridge/interoperability infrastructure. Binance wallet incident remains external; incident_id intentionally null. Not an Arbitrum exploit, insolvency or user-asset recovery outcome. The DAO-controlled holding address represents frozen custody, not exchange victim restitution; recovered_amount_text intentionally null.",
     "duplicate_of": null,
     "merged_into": null
   }
