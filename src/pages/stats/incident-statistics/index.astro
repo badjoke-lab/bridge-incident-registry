@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { registryData } from "../../../lib/data";
+import "../../../styles/registry.css";
+
+const { bridges, incidents, events, evidence } = registryData;
+const latestVerifiedAt = [...bridges, ...incidents].map((record) => record.last_verified_at).filter(Boolean).sort().at(-1);
+
+const humanize = (value: string | null | undefined) => value
+  ? value.replaceAll("_", " ").replaceAll("-", " ").replace(/\b\w/g, (character) => character.toUpperCase())
+  : "Unknown";
+function countBy<T>(values: T[], key: (value: T) => string | null | undefined): [string, number][] {
+  const counts = new Map<string, number>();
+  for (const value of values) {
+    const label = key(value) || "unknown";
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+const pct = (part: number, total: number) => total ? `${((part / total) * 100).toFixed(1)}%` : "0.0%";
+const money = (value: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+
+const sortedDates = incidents.map((incident) => incident.incident_date).filter(Boolean).sort();
+const coverageStart = sortedDates.at(0);
+const coverageEnd = sortedDates.at(-1);
+
+const numericLossIncidents = incidents.filter((incident) => typeof incident.reported_loss_usd === "number" && Number.isFinite(incident.reported_loss_usd));
+const recordedLossTotal = numericLossIncidents.reduce((sum, incident) => sum + (incident.reported_loss_usd ?? 0), 0);
+const missingLossCount = incidents.length - numericLossIncidents.length;
+const sortedLosses = numericLossIncidents.map((incident) => incident.reported_loss_usd ?? 0).sort((a, b) => a - b);
+const medianLoss = sortedLosses.length
+  ? (sortedLosses.length % 2 === 1
+    ? sortedLosses[Math.floor(sortedLosses.length / 2)]
+    : (sortedLosses[sortedLosses.length / 2 - 1] + sortedLosses[sortedLosses.length / 2]) / 2)
+  : 0;
+const largestIncidents = [...numericLossIncidents].sort((a, b) => (b.reported_loss_usd ?? 0) - (a.reported_loss_usd ?? 0)).slice(0, 10);
+
+type YearRow = { year: string; count: number; numericCount: number; loss: number };
+const yearMap = new Map<string, YearRow>();
+for (const incident of incidents) {
+  const year = incident.incident_date.slice(0, 4);
+  const row = yearMap.get(year) ?? { year, count: 0, numericCount: 0, loss: 0 };
+  row.count += 1;
+  if (typeof incident.reported_loss_usd === "number" && Number.isFinite(incident.reported_loss_usd)) {
+    row.numericCount += 1;
+    row.loss += incident.reported_loss_usd;
+  }
+  yearMap.set(year, row);
+}
+const yearRows = [...yearMap.values()].sort((a, b) => a.year.localeCompare(b.year));
+
+const attackBreakdown = countBy(incidents, (incident) => incident.attack_vector_category);
+const typeBreakdown = countBy(incidents, (incident) => incident.incident_type);
+const recoveryBreakdown = countBy(incidents, (incident) => incident.recovery_status);
+const reimbursementBreakdown = countBy(incidents, (incident) => incident.reimbursement_status);
+const restartBreakdown = countBy(incidents, (incident) => incident.restart_status);
+const outcomeBreakdown = countBy(incidents, (incident) => incident.current_outcome);
+
+const incidentIdsWithEvents = new Set(events.map((event) => event.incident_id).filter(Boolean));
+const incidentsWithEvents = incidents.filter((incident) => incidentIdsWithEvents.has(incident.id)).length;
+
+type Breakdown = { title: string; rows: [string, number][]; note: string };
+const table = (title: string, rows: [string, number][], note: string): Breakdown => ({ title, rows, note });
+const causeBreakdowns: Breakdown[] = [
+  table("Attack vector category", attackBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical attack_vector_category: the failure or compromise route assigned to the incident during evidence review. Unknown means no category is recorded in the canonical record."),
+  table("Incident type", typeBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical incident_type: the kind of incident case, as classified in the canonical record.")
+];
+const aftermathBreakdowns: Breakdown[] = [
+  table("Recovery status", recoveryBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical recovery_status: how much of the lost value the record shows as recovered."),
+  table("Reimbursement status", reimbursementBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical reimbursement_status: the state of user reimbursement recorded for the incident."),
+  table("Restart status", restartBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical restart_status: whether and how bridge operation resumed after the incident."),
+  table("Current outcome", outcomeBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical current_outcome: the bridge's recorded state after the incident, at the latest review.")
+];
+---
+<BaseLayout
+  title="Incident Statistics - Bridge Incident Registry"
+  description="Year-by-year incident counts, recorded loss coverage, cause classifications, and aftermath tracking computed from Bridge Incident Registry canonical records."
+  pageType="CollectionPage"
+  dateModified={latestVerifiedAt}
+>
+  <section class="hero">
+    <div class="kicker">Canonical registry statistics</div>
+    <h1>Incident statistics</h1>
+    <p class="lede">A deeper statistical view of the incidents in this registry: when they happened, what losses are actually recorded, how they are classified by cause, and what happened afterwards. For registry-wide coverage figures, see <a href="/stats/">Stats</a>.</p>
+  </section>
+
+  <section class="detail-panel" aria-labelledby="scope-heading">
+    <div class="kicker">Scope &amp; how to read these numbers</div>
+    <h2 id="scope-heading">Scope &amp; how to read these numbers</h2>
+    <p>Every figure on this page is computed at build time from the canonical records of this registry: {incidents.length} incident cases across {bridges.length} bridge records, supported by {events.length} timeline events and {evidence.length} evidence records. Recorded incident dates run from {coverageStart} to {coverageEnd}. Latest canonical verification date: {latestVerifiedAt ?? "Unknown"}.</p>
+    <p>This is a reviewed registry, not a census of every bridge incident. Inclusion depends on the registry's evidence standards, so these figures describe the recorded population only. They are not market-wide totals, not an estimate of all bridge losses, and not a safety ranking of any bridge. Definitions and evidence rules are documented in <a href="/methodology/">Methodology</a>.</p>
+  </section>
+
+  <section aria-labelledby="years-heading">
+    <h2 id="years-heading">Incidents by year</h2>
+    <p class="muted" id="year-result-count">Incidents grouped by the calendar year of the canonical incident_date. The recorded loss column sums only the incidents in that year that carry a numeric reported_loss_usd value; the count in parentheses is how many of the year's incidents have one. {incidents.length} canonical incidents are used as the share denominator.</p>
+    <div class="registry-table-wrap">
+      <table class="registry-table" aria-describedby="year-result-count">
+        <caption class="sr-only">Incident count and recorded loss by year</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Incidents</th><th scope="col">Share</th><th scope="col">Recorded loss (incidents with a numeric value)</th></tr></thead>
+        <tbody>{yearRows.map((row) => <tr><th scope="row">{row.year}</th><td>{row.count}</td><td>{pct(row.count, incidents.length)}</td><td>{row.numericCount ? `${money(row.loss)} (${row.numericCount} of ${row.count})` : "No numeric value recorded"}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="muted">A year with more recorded incidents is not necessarily a year with more real-world incidents: it also reflects which incidents this registry has reviewed and recorded so far.</p>
+  </section>
+
+  <section aria-labelledby="loss-heading">
+    <h2 id="loss-heading">Recorded losses</h2>
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-value">{money(recordedLossTotal)}</div><div class="stat-label">Sum of recorded numeric losses · {numericLossIncidents.length} incidents</div></div>
+      <div class="stat"><div class="stat-value">{pct(numericLossIncidents.length, incidents.length)}</div><div class="stat-label">Incidents with a numeric loss value · {numericLossIncidents.length}/{incidents.length}</div></div>
+      <div class="stat"><div class="stat-value">{missingLossCount}</div><div class="stat-label">Incidents with no numeric loss value recorded</div></div>
+      <div class="stat"><div class="stat-value">{money(medianLoss)}</div><div class="stat-label">Median recorded loss · {numericLossIncidents.length} incidents</div></div>
+    </div>
+    <p>The total above is the sum of the canonical numeric <code>reported_loss_usd</code> values for the {numericLossIncidents.length} of {incidents.length} incidents that carry one. The other {missingLossCount} incidents have no numeric value in the canonical record — their loss is described in text only, is unconfirmed, or was not quantified — and they contribute nothing to the total. The total therefore understates the recorded population's losses and must not be read as the total loss across all bridge incidents. Amounts are as reported at the time; valuation bases differ between records and conflicting claims are not resolved into the numeric value.</p>
+    <p class="muted" id="largest-result-count">The ten largest incidents by canonical numeric reported_loss_usd, out of {numericLossIncidents.length} incidents with a numeric value.</p>
+    <div class="registry-table-wrap">
+      <table class="registry-table" aria-describedby="largest-result-count">
+        <caption class="sr-only">Largest incidents by recorded loss</caption>
+        <thead><tr><th scope="col">Incident</th><th scope="col">Date</th><th scope="col">Recorded loss</th><th scope="col">Amount confidence</th></tr></thead>
+        <tbody>{largestIncidents.map((incident) => <tr><th scope="row"><a href={`/incident/${incident.slug}/`}>{incident.title}</a></th><td>{incident.incident_date}</td><td>{money(incident.reported_loss_usd ?? 0)}</td><td>{humanize(incident.amount_confidence)}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="cause-heading">
+    <h2 id="cause-heading">Causes and classifications</h2>
+    <div class="detail-two-column">
+      {causeBreakdowns.map((group, index) => {
+        const descriptionId = `cause-breakdown-${index + 1}-result-count`;
+        return (
+          <article class="detail-panel">
+            <h3>{group.title}</h3>
+            <p class="muted" id={descriptionId}>{group.note} {incidents.length} canonical incidents are used as the share denominator.</p>
+            <div class="registry-table-wrap">
+              <table class="registry-table" aria-describedby={descriptionId}>
+                <caption class="sr-only">{group.title} incident distribution</caption>
+                <thead><tr><th scope="col">Value</th><th scope="col">Incidents</th><th scope="col">Share</th></tr></thead>
+                <tbody>{group.rows.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td><td>{pct(value, incidents.length)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section aria-labelledby="aftermath-heading">
+    <h2 id="aftermath-heading">Aftermath tracking</h2>
+    <p>Recovery, reimbursement, restart, and current outcome are tracked per incident in the canonical record and narrated in the registry's {events.length} timeline events; {incidentsWithEvents} of {incidents.length} incidents have at least one linked timeline event. Unknown means the canonical record does not state the outcome — it does not mean nothing happened.</p>
+    <div class="detail-two-column">
+      {aftermathBreakdowns.map((group, index) => {
+        const descriptionId = `aftermath-breakdown-${index + 1}-result-count`;
+        return (
+          <article class="detail-panel">
+            <h3>{group.title}</h3>
+            <p class="muted" id={descriptionId}>{group.note} {incidents.length} canonical incidents are used as the share denominator.</p>
+            <div class="registry-table-wrap">
+              <table class="registry-table" aria-describedby={descriptionId}>
+                <caption class="sr-only">{group.title} incident distribution</caption>
+                <thead><tr><th scope="col">Value</th><th scope="col">Incidents</th><th scope="col">Share</th></tr></thead>
+                <tbody>{group.rows.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td><td>{pct(value, incidents.length)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p class="muted">Registry-wide evidence and outcome coverage, including the first recorded follow-up event for each incident, is on <a href="/stats/">Stats</a>.</p>
+  </section>
+</BaseLayout>
