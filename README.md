@@ -48,10 +48,10 @@ The public UI/support layer includes expanded incident and bridge discovery, fil
 Current canonical counts:
 
 ```text
-Bridges   82
-Incidents   64
-Events   273
-Evidence   440
+Bridges   83
+Incidents   65
+Events   277
+Evidence   446
 ```
 
 Current hard states:
