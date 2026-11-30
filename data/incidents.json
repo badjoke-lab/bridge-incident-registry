@@ -4706,5 +4706,92 @@
     "merged_into": null,
     "split_from": null,
     "split_reason": null
+  },
+  {
+    "id": "bir_inc_000066",
+    "bridge_id": "bir_bridge_000084",
+    "slug": "chainflip-2026-vault-key-share-exploit",
+    "previous_slugs": [],
+    "redirect_from": [],
+    "title": "Chainflip 2026 vault key-share exploit",
+    "incident_date": "2026-11-21",
+    "incident_date_precision": "day",
+    "incident_type": "exploit",
+    "summary": "On November 21, 2026, an attacker who had registered a minimum-stake validator account used the resulting peer-to-peer access to exploit a use-after-free flaw in the libzmq networking library running on validator machines and extracted enough vault key shares to sign transactions without the network. The attacker took 133.34425053 BTC from the Bitcoin vault and 520.2243399 ETH, 3,249,631.41 USDC and 758,141.33 USDT from the Ethereum vault, about $12.6 million in total and effectively the entire vault balance. Governance forced key rotations and paused swaps, deposits and withdrawals the same morning, and free LP balances on unaffected chains were returned as a precaution. The protocol remained paused at the reviewed horizon, with loss accounting complete and a protocol-managed user recovery fund planned but not yet implemented.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "source_count": 6,
+    "last_reviewed_at": "2026-11-30",
+    "last_verified_at": "2026-11-30",
+    "is_major_incident": true,
+    "reported_loss_usd_display": "About $12.6 million",
+    "reported_loss_usd": 12600000,
+    "reported_loss_usd_min": null,
+    "reported_loss_usd_max": null,
+    "reported_loss_text": "Chainflip's incident report states that 133.34425053 BTC, 520.2243399 ETH, 3,249,631.41 USDC and 758,141.33 USDT were taken, worth about $12.6 million at prices on the morning of November 21, 2026, and representing effectively the entire vault balance at the time.",
+    "reported_loss_assets": [
+      "btc",
+      "eth",
+      "usdc",
+      "usdt"
+    ],
+    "usd_valuation_date": "2026-11-21",
+    "loss_amount_basis": "reported_by_project",
+    "amount_confidence": "high",
+    "amount_note": "The asset amounts are exact on-chain figures published in Chainflip's first-party incident report; the USD total is the project's own valuation at prices on the morning of the incident.",
+    "amount_claims": [
+      {
+        "amount_text": "133.34425053 BTC taken from the Bitcoin vault in two transactions",
+        "amount_usd_text": "part of about $12.6 million total",
+        "source_id": "bir_src_000448",
+        "basis": "first-party incident report",
+        "usd_valuation_date": "2026-11-21",
+        "notes": "Used together with the Ethereum vault claim as the display loss amount in this record."
+      },
+      {
+        "amount_text": "520.2243399 ETH, 3,249,631.41 USDC and 758,141.33 USDT taken from the Ethereum vault in one transaction",
+        "amount_usd_text": "part of about $12.6 million total",
+        "source_id": "bir_src_000448",
+        "basis": "first-party incident report",
+        "usd_valuation_date": "2026-11-21",
+        "notes": "The stablecoins were swapped to ETH and 2,909 ETH was deposited into Tornado Cash within minutes of the withdrawal."
+      }
+    ],
+    "recovery_status": "none",
+    "reimbursement_status": "announced",
+    "restart_status": "paused",
+    "current_outcome": "paused_long_term",
+    "is_unresolved": true,
+    "unresolved_reason": [
+      "The stolen funds have not been recovered; the BTC had not moved at the reviewed horizon and the Ethereum assets were moved into Tornado Cash.",
+      "The protocol-managed user recovery fund was planned in the November 27, 2026 report but had not been implemented, and per-group recovery proposals were still pending.",
+      "The protocol remained paused with no announced relaunch date; security review, validator replacement and hardening work were still in progress.",
+      "Chainflip states it is confident in the main attack vectors but has not confirmed the entire exploit chain with full confidence, and a detailed technical report is being withheld while guardrails are strengthened."
+    ],
+    "affected_chains": [
+      "bitcoin",
+      "ethereum"
+    ],
+    "affected_assets": [
+      "btc",
+      "eth",
+      "usdc",
+      "usdt"
+    ],
+    "attack_vector_category": "validator_key_compromise",
+    "postmortem_available": "available",
+    "known_unknowns": [
+      "Attacker identity; Chainflip reports investigative leads and law-enforcement cooperation but no attribution.",
+      "Final recovery outcome for the stolen BTC and the Tornado Cash deposits.",
+      "Final per-group recovery terms for swappers, liquidity providers and other affected account holders.",
+      "Relaunch date and the full set of hardening measures required before restart."
+    ],
+    "conflicting_claims": [],
+    "notes": "The incident is scoped to the Chainflip vaults and validator network. The flaw was in the third-party libzmq networking library used by validator software; Chainflip reports no flaw in the vault contracts, the threshold signature scheme, or State Chain logic. Free LP balances on unaffected chains were returned as a precaution; that return is separate from recovery of the stolen vault funds.",
+    "duplicate_of": null,
+    "merged_into": null,
+    "split_from": null,
+    "split_reason": null
   }
 ]
