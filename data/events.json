@@ -9002,5 +9002,141 @@
     "notes": "Source-backed operator response using bridge/interoperability infrastructure. Binance wallet incident remains external; incident_id intentionally null. Not an Arbitrum exploit, insolvency or user-asset recovery outcome. The DAO-controlled holding address represents frozen custody, not exchange victim restitution; recovered_amount_text intentionally null.",
     "duplicate_of": null,
     "merged_into": null
+  },
+  {
+    "id": "bir_ev_000276",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000066",
+    "event_type": "exploit_occurred",
+    "event_date": "2026-11-21",
+    "event_date_precision": "day",
+    "title": "Validator key shares extracted and both vaults drained",
+    "description": "An attacker who had registered a minimum-stake validator account on November 20, 2026 used the resulting peer-to-peer access to exploit a use-after-free flaw in the libzmq networking library on validator machines and extracted enough vault key shares to sign transactions outside the network. 122.86137042 BTC left the Bitcoin vault at 06:41 UTC and a further 10.48288011 BTC at 11:24 UTC; 520.2243399 ETH, 3,249,631.41 USDC and 758,141.33 USDT left the Ethereum vault at 07:10:59 UTC. The total, about $12.6 million, was effectively the entire vault balance.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "critical",
+    "status_effect": "Bitcoin and Ethereum vaults drained of effectively their entire balances",
+    "source_count": 2,
+    "sort_order": 10,
+    "amount_text": "133.34425053 BTC, 520.2243399 ETH, 3,249,631.41 USDC and 758,141.33 USDT; about $12.6 million",
+    "recovered_amount_text": null,
+    "reimbursement_status": "unknown",
+    "restart_status": "unknown",
+    "affected_chains": [
+      "bitcoin",
+      "ethereum"
+    ],
+    "affected_assets": [
+      "btc",
+      "eth",
+      "usdc",
+      "usdt"
+    ],
+    "notes": "The second Bitcoin withdrawal at 11:24 UTC took the BTC that remained accessible through the stolen key after the first forced key rotation.",
+    "duplicate_of": null,
+    "merged_into": null
+  },
+  {
+    "id": "bir_ev_000277",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000066",
+    "event_type": "bridge_paused",
+    "event_date": "2026-11-21",
+    "event_date_precision": "day",
+    "title": "Governance safe mode pauses swaps, deposits and withdrawals",
+    "description": "Governance proposed safe mode at 08:22 UTC on November 21, 2026, and swaps, deposits and withdrawals were paused by 08:31 UTC, following a forced vault key rotation that executed at 08:14 UTC. A second forced key rotation completed on November 22, 2026, and every active validator was running the patched release by 11:31 UTC on November 23, 2026. The pause remained in effect at the reviewed evidence horizon.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "high",
+    "status_effect": "Swaps, deposits and withdrawals paused; protocol not reopened",
+    "source_count": 1,
+    "sort_order": 20,
+    "amount_text": null,
+    "recovered_amount_text": null,
+    "reimbursement_status": "unknown",
+    "restart_status": "paused",
+    "affected_chains": [
+      "bitcoin",
+      "ethereum"
+    ],
+    "affected_assets": [
+      "btc",
+      "eth",
+      "usdc",
+      "usdt"
+    ],
+    "notes": null,
+    "duplicate_of": null,
+    "merged_into": null
+  },
+  {
+    "id": "bir_ev_000278",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000066",
+    "event_type": "postmortem_published",
+    "event_date": "2026-11-23",
+    "event_date_precision": "day",
+    "title": "Incident report Part 1 published",
+    "description": "Chainflip Labs published the first part of its incident report on November 23, 2026, setting out the stolen amounts, the validator-registration and key-share extraction path, a minute-level timeline, and the status of the stolen funds. The report states that the investigation is continuing and that some steps of the account are not yet fully confirmed.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "medium",
+    "status_effect": "First-party incident account published; investigation continuing",
+    "source_count": 1,
+    "sort_order": 30,
+    "amount_text": null,
+    "recovered_amount_text": null,
+    "reimbursement_status": "unknown",
+    "restart_status": "paused",
+    "affected_chains": [
+      "bitcoin",
+      "ethereum"
+    ],
+    "affected_assets": [
+      "btc",
+      "eth",
+      "usdc",
+      "usdt"
+    ],
+    "notes": null,
+    "duplicate_of": null,
+    "merged_into": null
+  },
+  {
+    "id": "bir_ev_000279",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000066",
+    "event_type": "other",
+    "event_date": "2026-11-27",
+    "event_date_precision": "day",
+    "title": "Incident report Part 2: root cause, completed accounting and planned recovery fund",
+    "description": "Part 2 of the incident report, published November 27, 2026, identified the entry point as a use-after-free flaw in libzmq (corrected in libzmq 4.3.3 and later; every active validator now runs a release built on libzmq 4.3.4), confirmed that loss accounting is complete, and set out a planned protocol-managed user recovery fund whose per-group proposals are still being prepared. The protocol remains paused until the security review and remediation work are complete. A temporary SwapKit integration into the swap.chainflip.io frontend was announced so that swap functionality can return sooner through third-party routes; it is not a restart of the Chainflip protocol.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "medium",
+    "status_effect": "Root cause published; recovery fund planned; protocol remains paused",
+    "source_count": 2,
+    "sort_order": 40,
+    "amount_text": null,
+    "recovered_amount_text": null,
+    "reimbursement_status": "announced",
+    "restart_status": "paused",
+    "affected_chains": [
+      "bitcoin",
+      "ethereum"
+    ],
+    "affected_assets": [
+      "btc",
+      "eth",
+      "usdc",
+      "usdt"
+    ],
+    "notes": "Chainflip also reported that validators online at the time of the exploit are being rotated out and replaced by their operators with fresh machines and all-new credentials, and that a whitelist of validator operators has been proposed.",
+    "duplicate_of": null,
+    "merged_into": null
   }
 ]
