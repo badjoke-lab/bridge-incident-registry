@@ -4,6 +4,12 @@ A historical registry of cross-chain bridge incidents and their aftermath.
 
 Bridge Incident Registry tracks what happened after bridge incidents: pauses, recoveries, reimbursements, reopenings, migrations, deprecations, and shutdowns.
 
+## Live site
+
+- **Site**: https://bir.badjoke-lab.com/
+- **Statistics**: https://bir.badjoke-lab.com/stats/
+- **Incident statistics**: https://bir.badjoke-lab.com/stats/incident-statistics/ — year-by-year incident counts, recorded loss coverage and the largest recorded losses, cause classifications, and recovery, reimbursement, restart, and outcome tracking, based on the incidents recorded in this registry.
+
 ## What this is
 
 BIR is an evidence-based registry for cross-chain bridge and interoperability infrastructure incidents.
