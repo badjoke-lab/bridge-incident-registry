@@ -261,5 +261,11 @@
     "aliases": [
       "The Sandbox SAND"
     ]
+  },
+  "arb": {
+    "display_name": "ARB",
+    "aliases": [
+      "Arbitrum token"
+    ]
   }
 }
