@@ -8970,5 +8970,37 @@
     "notes": "The nominal raw syBTC amount is not converted into canonical loss. No signing-key or MPC compromise is inferred.",
     "duplicate_of": null,
     "merged_into": null
+  },
+  {
+    "id": "bir_ev_000275",
+    "bridge_id": "bir_bridge_000067",
+    "incident_id": null,
+    "event_type": "other",
+    "event_date": "2026-10-30",
+    "event_date_precision": "day",
+    "title": "Arbitrum Security Council uses Inbox override to isolate Binance-linked assets",
+    "description": "On October 30 the Arbitrum Security Council reported temporarily upgrading the Ethereum Inbox contract, executing two cross-chain override transactions and reverting the implementation. The emergency action transferred 8,425 ETH and 74,559,805.2 ARB linked to the Binance wallet exploit into a DAO-controlled Arbitrum One holding address 0x0000000000000000000000000000000000000DA0. Governance must authorize future movement. The Council said other users and applications were unaffected. This is NOT a reported Arbitrum Bridge exploit or shutdown.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "major",
+    "status_effect": "Temporary authorized Inbox override for asset isolation; bridge service not reported interrupted",
+    "source_count": 2,
+    "sort_order": 40,
+    "amount_text": "8,425 ETH and 74,559,805.2 ARB isolated (not bridge losses)",
+    "recovered_amount_text": null,
+    "reimbursement_status": "not_applicable",
+    "restart_status": "not_applicable",
+    "affected_chains": [
+      "ethereum",
+      "arbitrum"
+    ],
+    "affected_assets": [
+      "eth",
+      "arb"
+    ],
+    "notes": "Source-backed operator response using bridge/interoperability infrastructure. Binance wallet incident remains external; incident_id intentionally null. Not an Arbitrum exploit, insolvency or user-asset recovery outcome. The DAO-controlled holding address represents frozen custody, not exchange victim restitution; recovered_amount_text intentionally null.",
+    "duplicate_of": null,
+    "merged_into": null
   }
 ]

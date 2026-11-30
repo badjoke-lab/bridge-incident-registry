@@ -10,8 +10,8 @@ GitHub state and canonical JSON are authoritative. Ledger Series Phase 2 horizon
 ```text
 Bridges   82
 Incidents   64
-Events   273
-Evidence   440
+Events   274
+Evidence   442
 ```
 
 Latest production-verified canonical maintenance:
