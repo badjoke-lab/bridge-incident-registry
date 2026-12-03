@@ -9138,5 +9138,155 @@
     "notes": "Chainflip also reported that validators online at the time of the exploit are being rotated out and replaced by their operators with fresh machines and all-new credentials, and that a whitelist of validator operators has been proposed.",
     "duplicate_of": null,
     "merged_into": null
+  },
+  {
+    "id": "bir_ev_000280",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000067",
+    "event_date_precision": "day",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "affected_chains": [
+      "tron"
+    ],
+    "affected_assets": [
+      "usdt"
+    ],
+    "duplicate_of": null,
+    "merged_into": null,
+    "event_type": "exploit_occurred",
+    "event_date": "2026-09-12",
+    "title": "Malformed memo on a signed fetch transaction pays six LP withdrawals twice",
+    "description": "Between 01:44 and 03:10 UTC on September 12, 2026, an attacker repeatedly took a fetch transaction that Chainflip validators had already signed, submitted it to the Tron vault with a malformed memo attached, and had the witnessing layer read the memo as a failed swap and issue a refund on top of the attacker's normal liquidity-provider withdrawal. The technique was run eight times over about ninety minutes, starting small and roughly doubling in size each round; six attempts produced unauthorised payouts totalling 736,442.17 USDT. Chainflip detected the exploit after subsequent USDT payouts began to fail.",
+    "impact_level": "critical",
+    "status_effect": "Tron vault left holding far less USDT than owed to its liquidity providers",
+    "source_count": 2,
+    "sort_order": 10,
+    "amount_text": "736,442.17 USDT; about $736,000",
+    "recovered_amount_text": null,
+    "reimbursement_status": "unknown",
+    "restart_status": "unknown",
+    "notes": "One legitimate user swap of 115,654.41 USDT could not be paid at the pause and remained in the vault for processing on restart."
+  },
+  {
+    "id": "bir_ev_000281",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000067",
+    "event_date_precision": "day",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "affected_chains": [
+      "tron"
+    ],
+    "affected_assets": [
+      "usdt"
+    ],
+    "duplicate_of": null,
+    "merged_into": null,
+    "event_type": "bridge_paused",
+    "event_date": "2026-09-12",
+    "title": "Network paused while the exploit is investigated",
+    "description": "Chainflip paused the network after detecting the duplicate payouts and took precautionary measures to secure it. In its September 13 update, the protocol expected to remain paused until Monday, September 14, at the earliest, while the fix and a technical restart plan were finalised.",
+    "impact_level": "high",
+    "status_effect": "Swaps, deposits and withdrawals paused network-wide",
+    "source_count": 1,
+    "sort_order": 20,
+    "amount_text": null,
+    "recovered_amount_text": null,
+    "reimbursement_status": "unknown",
+    "restart_status": "paused",
+    "notes": null
+  },
+  {
+    "id": "bir_ev_000282",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000067",
+    "event_date_precision": "day",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "affected_chains": [
+      "tron"
+    ],
+    "affected_assets": [
+      "usdt"
+    ],
+    "duplicate_of": null,
+    "merged_into": null,
+    "event_type": "incident_report_published",
+    "event_date": "2026-09-13",
+    "title": "Initial incident report published",
+    "description": "Chainflip published its initial account of the exploit: 736,442.17 USDT taken in six unauthorised payouts, one pending user swap of 115,654.41 USDT still sitting in the vault, all other funds unaffected and secure, and a commitment to make impacted users whole. The post describes the memo attack path and notes that a full report would follow once the technical restart plan was locked down.",
+    "impact_level": "medium",
+    "status_effect": "First-party incident account published; restart plan in preparation",
+    "source_count": 1,
+    "sort_order": 30,
+    "amount_text": null,
+    "recovered_amount_text": null,
+    "reimbursement_status": "unknown",
+    "restart_status": "paused",
+    "notes": null
+  },
+  {
+    "id": "bir_ev_000283",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000067",
+    "event_date_precision": "day",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "affected_chains": [
+      "tron"
+    ],
+    "affected_assets": [
+      "usdt"
+    ],
+    "duplicate_of": null,
+    "merged_into": null,
+    "event_type": "recovery_plan_announced",
+    "event_date": "2026-09-15",
+    "title": "Fix and staged restart plan published; Tron USDT balances to be reset",
+    "description": "Chainflip published its restart plan. The vulnerability was patched so that a memo is only read as a swap instruction when it arrives with a plain TRX transfer or a direct TRC-20 token transfer; transfers wrapped in another contract call are excluded, so a memo attached to a Chainflip-signed transaction can no longer create a swap or a refund. The restart would run through a runtime upgrade and a validator engine upgrade, with services returning for every chain except Tron. Because the Tron vault held far less USDT than its liquidity providers were owed, open Tron USDT orders, strategies and lending positions would be closed, each provider's balance recorded in a separate on-chain balance and then set to zero, and the remaining shortfall settled under a recovery plan to make the providers whole.",
+    "impact_level": "high",
+    "status_effect": "Fix completed; staged restart defined; Tron USDT balances to be reset at restart",
+    "source_count": 1,
+    "sort_order": 40,
+    "amount_text": null,
+    "recovered_amount_text": null,
+    "reimbursement_status": "announced",
+    "restart_status": "partially_reopened",
+    "notes": "Services resumed in stages from September 16, 2026 with Tron initially excluded, per the restart plan; the date Tron swaps were re-enabled is not stated in the reviewed first-party posts."
+  },
+  {
+    "id": "bir_ev_000284",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000067",
+    "event_date_precision": "day",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "affected_chains": [
+      "tron"
+    ],
+    "affected_assets": [
+      "usdt"
+    ],
+    "duplicate_of": null,
+    "merged_into": null,
+    "event_type": "compensation_plan_announced",
+    "event_date": "2026-09-18",
+    "title": "Proposal 008 passes: validators approve making Tron USDT LPs whole from vault surplus",
+    "description": "Chainflip's validators passed Proposal 008 with 91 of the 128 authority-set nodes (71.09%) in favour. The approved plan covers the Tron USDT shortfall, accounted at $748,935.16 in the proposal, with surplus funds held in the protocol's vaults: each affected liquidity provider receives whatever Tron USDT can be recovered from the vault plus a 1:1 USDC credit for the remainder. Chainflip reported a net surplus of $585,147.84 remaining across its vaults after covering the affected providers, and stated that anything recovered from the attacker would go towards rebuilding the surplus.",
+    "impact_level": "high",
+    "status_effect": "LP compensation from protocol surplus approved by validator governance",
+    "source_count": 1,
+    "sort_order": 50,
+    "amount_text": "$748,935.16 shortfall covered under Proposal 008",
+    "recovered_amount_text": null,
+    "reimbursement_status": "announced",
+    "restart_status": "partially_reopened",
+    "notes": "The post's vote narrative also mentions 95 favourable votes in one sentence, while its results table and headline figure record 91 of 128 nodes (71.09%) in favour; the table figure is used here."
   }
 ]

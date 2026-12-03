@@ -4793,5 +4793,75 @@
     "merged_into": null,
     "split_from": null,
     "split_reason": null
+  },
+  {
+    "id": "bir_inc_000067",
+    "bridge_id": "bir_bridge_000084",
+    "slug": "chainflip-2026-tron-usdt-memo-exploit",
+    "previous_slugs": [],
+    "redirect_from": [],
+    "title": "Chainflip 2026 Tron USDT memo exploit",
+    "incident_date": "2026-09-12",
+    "incident_date_precision": "day",
+    "incident_type": "exploit",
+    "summary": "On September 12, 2026, an attacker exploited the way Chainflip's Tron integration reads swap instructions from transaction memos. By attaching a malformed memo to a fetch transaction that Chainflip validators had already signed, the attacker made the witnessing layer read the memo as a failed swap and issue a refund on top of the attacker's own liquidity-provider withdrawal, so the same funds were paid out twice. Eight attempts between 01:44 and 03:10 UTC, six of them successful, took 736,442.17 USDT from the Tron vault, the first significant loss of funds from Chainflip vaults. The network was paused, the memo-handling flaw was patched, and services resumed in stages from September 16 with Tron initially excluded. On September 18, validators passed Proposal 008 to make the affected Tron USDT liquidity providers whole from surplus funds held in the protocol's vaults.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "source_count": 6,
+    "last_reviewed_at": "2026-12-04",
+    "last_verified_at": "2026-12-04",
+    "is_major_incident": true,
+    "reported_loss_usd_display": "736,442.17 USDT (about $736,000)",
+    "reported_loss_usd": 736442,
+    "reported_loss_usd_min": null,
+    "reported_loss_usd_max": null,
+    "reported_loss_text": "Chainflip's incident posts state that 736,442.17 USDT was taken from the Tron vault across six unauthorised payouts between 01:44 and 03:10 UTC on September 12, 2026.",
+    "reported_loss_assets": [
+      "usdt"
+    ],
+    "usd_valuation_date": "2026-09-12",
+    "loss_amount_basis": "reported_by_project",
+    "amount_confidence": "high",
+    "amount_note": "The amount is the exact figure published in Chainflip's first-party incident posts; USDT is treated at par with USD. The $748,935.16 figure in Proposal 008 is the total shortfall covered for affected LP accounts, not the amount taken.",
+    "amount_claims": [
+      {
+        "amount_text": "736,442.17 USDT taken from the Tron vault in six unauthorised payouts",
+        "amount_usd_text": "736,442.17 USDT (about $736,000)",
+        "source_id": "bir_src_000454",
+        "basis": "first-party incident report",
+        "usd_valuation_date": "2026-09-12",
+        "notes": "Chainflip states the technique was attempted eight times in about ninety minutes; six attempts produced payouts."
+      }
+    ],
+    "recovery_status": "none",
+    "reimbursement_status": "announced",
+    "restart_status": "partially_reopened",
+    "current_outcome": "active_after_incident",
+    "is_unresolved": true,
+    "unresolved_reason": [
+      "The stolen USDT has not been reported recovered; Chainflip said it had flagged the exploited funds with relevant parties and was working on recovering what it could.",
+      "Proposal 008 approved making affected Tron USDT liquidity providers whole from vault surplus, but the reviewed first-party posts do not confirm that every approved credit was completed."
+    ],
+    "affected_chains": [
+      "tron"
+    ],
+    "affected_assets": [
+      "usdt"
+    ],
+    "attack_vector_category": "message_verification_failure",
+    "postmortem_available": "available",
+    "known_unknowns": [
+      "Attacker identity; no attribution has been published.",
+      "Whether any of the stolen USDT was ultimately recovered or frozen.",
+      "Final completion status of the Proposal 008 balance credits for every affected liquidity provider.",
+      "The date Tron swaps were re-enabled after the staged restart."
+    ],
+    "conflicting_claims": [],
+    "notes": "The incident is scoped to Chainflip's Tron USDT integration. Chainflip reports no compromise of the Tron blockchain, the USDT contract or other chains' vaults. One legitimate user swap of 115,654.41 USDT was left pending in the vault at the pause and was to be processed on restart. A separate, larger vault exploit on November 21, 2026 is recorded separately as bir_inc_000066.",
+    "duplicate_of": null,
+    "merged_into": null,
+    "split_from": null,
+    "split_reason": null
   }
 ]
