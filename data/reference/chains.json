@@ -252,5 +252,12 @@
       "Oraichain Mainnet",
       "Oraichain Network"
     ]
+  },
+  "tron": {
+    "display_name": "Tron",
+    "aliases": [
+      "TRON",
+      "Tron Network"
+    ]
   }
 }

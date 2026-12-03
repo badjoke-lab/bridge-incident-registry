@@ -4571,12 +4571,12 @@
     "canonical_name": "Chainflip",
     "type": "interoperability_protocol",
     "status": "paused",
-    "summary": "Chainflip is a cross-chain swap protocol that uses threshold-signature vaults on native chains, coordinated by its own State Chain validator network, instead of wrapped assets. On November 21, 2026, an attacker extracted validator key shares through a flaw in the validators' peer-to-peer networking library and used them to sign vault transactions outside the network, taking about $12.6 million from the Bitcoin and Ethereum vaults. Swaps, deposits and withdrawals were paused the same morning and remained paused at the reviewed evidence horizon while a security review, validator replacement and a planned user recovery fund were in progress.",
+    "summary": "Chainflip is a cross-chain swap protocol that uses threshold-signature vaults on native chains, coordinated by its own State Chain validator network, instead of wrapped assets. On September 12, 2026, an attacker exploited the Tron integration's transaction-memo handling to take 736,442.17 USDT from the Tron vault; the network paused, the flaw was patched, services resumed in stages, and validators approved a plan to make the affected Tron USDT liquidity providers whole from vault surplus. On November 21, 2026, an attacker extracted validator key shares through a flaw in the validators' peer-to-peer networking library and used them to sign vault transactions outside the network, taking about $12.6 million from the Bitcoin and Ethereum vaults. Swaps, deposits and withdrawals were paused the same morning and remained paused at the reviewed evidence horizon while a security review, validator replacement and a planned user recovery fund were in progress.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
-    "last_reviewed_at": "2026-11-30",
-    "last_verified_at": "2026-11-30",
+    "last_reviewed_at": "2026-12-04",
+    "last_verified_at": "2026-12-04",
     "aliases": [
       "Chainflip Protocol"
     ],
@@ -4592,6 +4592,7 @@
     "primary_chains": [
       "bitcoin",
       "ethereum",
+      "tron",
       "unknown"
     ],
     "primary_assets": [
@@ -4608,7 +4609,7 @@
       "SwapKit"
     ],
     "brand_history_notes": null,
-    "major_incident_count": 1,
+    "major_incident_count": 2,
     "has_unresolved_incident": true,
     "has_reimbursement_history": true,
     "successor_id": null,

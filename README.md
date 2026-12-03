@@ -55,9 +55,9 @@ Current canonical counts:
 
 ```text
 Bridges   83
-Incidents   65
-Events   278
-Evidence   448
+Incidents   66
+Events   283
+Evidence   454
 ```
 
 Current hard states:
