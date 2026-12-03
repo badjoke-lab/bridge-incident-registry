@@ -127,6 +127,7 @@ const dataLinks = [
           {projectNetwork.map((project) => project.id === "bir"
             ? <span class="footer-current-project" aria-current="page"><strong>{project.name}</strong><small>Current project</small></span>
             : <a href={project.href}><strong>{project.name}</strong><small>{project.description}</small></a>)}
+          <a href="https://bsky.app/profile/cryptoregnet.bsky.social"><strong>Crypto Registry Network</strong><small>Network updates on Bluesky</small></a>
         </nav></section>
         <section class="footer-group"><h2>Registry</h2><nav aria-label="Registry navigation">{registryLinks.map((item) => <a href={item.href}>{item.label}</a>)}</nav></section>
         <section class="footer-group"><h2>Support</h2><nav aria-label="Support navigation">
