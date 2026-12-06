@@ -4959,5 +4959,85 @@
     "merged_into": null,
     "split_from": null,
     "split_reason": null
+  },
+  {
+    "id": "bir_inc_000068",
+    "bridge_id": "bir_bridge_000054",
+    "slug": "router-protocol-2025-asset-bridge-exploit",
+    "previous_slugs": [],
+    "redirect_from": [],
+    "title": "Router Protocol 2025 asset bridge exploit",
+    "incident_date": "2025-07-02",
+    "incident_date_precision": "day",
+    "incident_type": "exploit",
+    "summary": "Between 07:37 and 07:46 UTC on July 2, 2025, an attacker exploited a missing sender-validation check in Router Chain's custom IBC implementation. A forged cross-chain request spoofed the request sender, was signed by orchestrators, and caused the Ethereum Gateway contract to release multiple tokens worth over $1.1 million. Router paused the impacted asset-bridge flows and temporarily paused bridging on ten named chains, while stating that Router Nitro continued independently.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "source_count": 2,
+    "last_reviewed_at": "2026-12-07",
+    "last_verified_at": "2026-12-07",
+    "is_major_incident": true,
+    "reported_loss_usd_display": "Over $1.1 million reported",
+    "reported_loss_usd": 1100000,
+    "reported_loss_usd_min": 1100000,
+    "reported_loss_usd_max": null,
+    "reported_loss_text": "Router's incident report states that multiple tokens amounting to over $1.1 million were transferred without authorization; it does not publish a token-by-token inventory or a precise final total.",
+    "reported_loss_assets": [
+      "unknown"
+    ],
+    "usd_valuation_date": "2025-07-02",
+    "loss_amount_basis": "first-party incident report",
+    "amount_confidence": "medium",
+    "amount_note": "BIR records $1.1 million as the reported floor because the first-party figure is explicitly 'over $1.1 million'; no upper bound is inferred.",
+    "amount_claims": [
+      {
+        "amount_text": "multiple tokens transferred without authorization",
+        "amount_usd_text": "over $1.1 million",
+        "source_id": "bir_src_000460",
+        "basis": "first-party incident report",
+        "usd_valuation_date": "2025-07-02",
+        "notes": "Reported floor only; precise final total and token inventory were not published in the admitted first-party report."
+      }
+    ],
+    "recovery_status": "partial_recovery",
+    "reimbursement_status": "unknown",
+    "restart_status": "paused",
+    "current_outcome": "dead_after_incident",
+    "is_unresolved": true,
+    "unresolved_reason": [
+      "Router reported approximately 12.5% (about $150,000) frozen by July 14, 2025, but later shutdown reporting stated that funds from the July 2025 chain-level exploit were not recovered; the final recovered percentage is therefore not established.",
+      "No completed user reimbursement is established by the admitted sources.",
+      "Router announced a full operational shutdown by September 30, 2026, so the impacted asset-bridge path is not treated as reopened."
+    ],
+    "affected_chains": [
+      "ethereum",
+      "unknown"
+    ],
+    "affected_assets": [
+      "unknown"
+    ],
+    "attack_vector_category": "message_verification_failure",
+    "postmortem_available": "available",
+    "known_unknowns": [
+      "The precise final loss total and token-by-token inventory are not published in the admitted first-party report.",
+      "The final amount actually returned to users, as distinct from funds reported frozen, is not established.",
+      "Whether every temporarily paused chain flow resumed before the 2026 shutdown is not established."
+    ],
+    "conflicting_claims": [
+      {
+        "topic": "recovery outcome",
+        "claims": [
+          "Router reported approximately 12.5% (about $150,000) frozen across multiple sources by July 14, 2025.",
+          "Later shutdown reporting stated that funds taken in the July 2025 chain-level exploit were not recovered."
+        ],
+        "resolution": "BIR records partial freeze/recovery progress without treating frozen funds as returned to users, and keeps the incident unresolved."
+      }
+    ],
+    "notes": "Scoped to Router Chain's custom IBC asset-bridge module and Ethereum Gateway release path. Router stated the bug was unique to its custom implementation, was not present in standard Cosmos SDK chains, and did not affect Router Nitro. The separate February 2025 solver-related incident is not merged into this record.",
+    "duplicate_of": null,
+    "merged_into": null,
+    "split_from": null,
+    "split_reason": null
   }
 ]
