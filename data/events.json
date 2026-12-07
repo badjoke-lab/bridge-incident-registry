@@ -9323,5 +9323,36 @@
     "notes": "The event does not assign an exact reopen date or extend the incident to the separate Plasma bridge path.",
     "duplicate_of": null,
     "merged_into": null
+  },
+  {
+    "id": "bir_ev_000285",
+    "bridge_id": "bir_bridge_000054",
+    "incident_id": "bir_inc_000068",
+    "event_type": "exploit_occurred",
+    "event_date": "2025-07-02",
+    "event_date_precision": "day",
+    "title": "Router Protocol asset bridge forged-request exploit",
+    "description": "A forged cross-chain request exploiting the missing RequestSender/TxSender validation check in Router Chain's custom IBC asset-bridge module was signed by orchestrators and caused the Ethereum Gateway to release multiple tokens worth over $1.1 million. Router paused impacted asset-bridge flows.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "major",
+    "status_effect": "Unauthorized token release through the Ethereum Gateway and pause of impacted asset-bridge flows",
+    "source_count": 2,
+    "sort_order": 10,
+    "amount_text": "Over $1.1 million reported",
+    "recovered_amount_text": "Approximately 12.5% (about $150,000) reported frozen by July 14, 2025",
+    "reimbursement_status": "unknown",
+    "restart_status": "paused",
+    "affected_chains": [
+      "ethereum",
+      "unknown"
+    ],
+    "affected_assets": [
+      "unknown"
+    ],
+    "notes": "Router Nitro was stated to be unaffected and continued independently at the time of the report.",
+    "duplicate_of": null,
+    "merged_into": null
   }
 ]

@@ -7,9 +7,9 @@ Updated: 2026-08-03
 
 ```text
 Bridges   84
-Incidents   67
-Events   284
-Evidence   458
+Incidents   68
+Events   285
+Evidence   461
 Archived evidence 130
 HTML routes        72
 Redirects          74
