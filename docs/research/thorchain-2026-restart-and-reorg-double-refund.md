@@ -3,7 +3,7 @@
 Canonical delta:
 
 - Existing bridge updated: THORChain (`bir_bridge_000010`), status `paused` to `active` after the June 22, 2026 restart and November 2026 trading resumption
-- Existing incident updated: May 2026 GG20 TSS vault exploit (`bir_inc_000012`), restart status `paused` to `reopened`; financial recovery remains unresolved
+- Existing incident updated: May 2026 GG20 TSS vault exploit (`bir_inc_000012`), restart status `paused` to `partially_reopened`; financial recovery remains unresolved
 - +1 incident: October 31, 2026 Ethereum reorg double-refund incident (`bir_inc_000069`)
 - +4 events: June 22, 2026 restart (`bir_ev_000286`), October 31 pause (`bir_ev_000287`), November 1 funds returned (`bir_ev_000289`), November 3 partial reopening (`bir_ev_000288`)
 - +6 evidence records (`bir_src_000463`–`000468`)

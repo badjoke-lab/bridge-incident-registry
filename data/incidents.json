@@ -942,8 +942,8 @@
     ],
     "recovery_status": "unknown",
     "reimbursement_status": "unknown",
-    "restart_status": "reopened",
-    "current_outcome": "active_after_incident",
+    "restart_status": "partially_reopened",
+    "current_outcome": "limited_after_incident",
     "is_unresolved": true,
     "unresolved_reason": [
       "THORChain's Q2 2026 report states that the ADR-028 phased path back to production is complete but the financial recovery itself remains unresolved.",
