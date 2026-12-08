@@ -900,9 +900,9 @@
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
-    "source_count": 4,
-    "last_reviewed_at": "2026-06-15",
-    "last_verified_at": "2026-06-15",
+    "source_count": 5,
+    "last_reviewed_at": "2026-12-09",
+    "last_verified_at": "2026-12-09",
     "is_major_incident": true,
     "reported_loss_usd_display": "$10.7 million official estimate; more than $11 million later analytics estimate",
     "reported_loss_usd": 10700000,
@@ -942,13 +942,12 @@
     ],
     "recovery_status": "unknown",
     "reimbursement_status": "unknown",
-    "restart_status": "paused",
-    "current_outcome": "paused_long_term",
+    "restart_status": "partially_reopened",
+    "current_outcome": "limited_after_incident",
     "is_unresolved": true,
     "unresolved_reason": [
-      "The final recovery path remained subject to community governance in the reviewed official report.",
-      "The investigation and complete technical follow-up were still pending.",
-      "The reviewed official site continued to display trading as temporarily paused."
+      "THORChain's Q2 2026 report states that the ADR-028 phased path back to production is complete but the financial recovery itself remains unresolved.",
+      "The final recovered amount and loss allocation are not established in the reviewed official reporting."
     ],
     "affected_chains": [
       "thorchain",
@@ -971,8 +970,7 @@
     "postmortem_available": "partial",
     "known_unknowns": [
       "The final recovered amount and loss allocation are not established.",
-      "A follow-up technical report and finalized recovery plan were pending in the reviewed official publication.",
-      "The exact relationship between the exploited GG20 weakness and previously disclosed GG20 vulnerability classes remains under investigation."
+      "The exact relationship between the exploited GG20 weakness and previously disclosed GG20 vulnerability classes remains under investigation in the reviewed official reporting."
     ],
     "conflicting_claims": [
       {
@@ -5035,6 +5033,80 @@
       }
     ],
     "notes": "Scoped to Router Chain's custom IBC asset-bridge module and Ethereum Gateway release path. Router stated the bug was unique to its custom implementation, was not present in standard Cosmos SDK chains, and did not affect Router Nitro. The separate February 2025 solver-related incident is not merged into this record.",
+    "duplicate_of": null,
+    "merged_into": null,
+    "split_from": null,
+    "split_reason": null
+  },
+  {
+    "id": "bir_inc_000069",
+    "bridge_id": "bir_bridge_000010",
+    "slug": "thorchain-2026-ethereum-reorg-double-refund",
+    "previous_slugs": [],
+    "redirect_from": [],
+    "title": "THORChain 2026 Ethereum reorg double-refund incident",
+    "incident_date": "2026-10-31",
+    "incident_date_precision": "day",
+    "incident_type": "abnormal_transfers",
+    "summary": "On October 31, 2026, a one-block Ethereum reorganization removed a 10 ETH deposit that THORChain had already credited. When the related swap missed its price limit, THORChain refunded funds its vault had never received, and the canonical deposit was refunded separately, leaving a 10 ETH shortfall. The solvency checker halted Ethereum swaps and node operators paused trading on most chains as a precaution. The recipient returned the extra 10 ETH, and trading resumed on November 3, 2026 with the v3.21.1 Bifrost patch, while Cosmos Hub, BNB Smart Chain and Solana remained halted at that point.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "source_count": 5,
+    "last_reviewed_at": "2026-12-09",
+    "last_verified_at": "2026-12-09",
+    "is_major_incident": false,
+    "reported_loss_usd_display": "10 ETH double refund; returned in full",
+    "reported_loss_usd": null,
+    "reported_loss_usd_min": null,
+    "reported_loss_usd_max": null,
+    "reported_loss_text": "Contemporaneous reporting of THORChain's statement puts the shortfall at exactly 10 ETH, returned by the recipient; no USD valuation is recorded because the amount was restored.",
+    "reported_loss_assets": [
+      "eth"
+    ],
+    "usd_valuation_date": null,
+    "loss_amount_basis": "contemporaneous reporting of the protocol statement, with the pause and November 3 resumption confirmed in official THORChain reporting",
+    "amount_confidence": "high",
+    "amount_note": "The 10 ETH figure is the double-refunded amount, not a realized loss: the recipient returned it and the vault balance was restored.",
+    "amount_claims": [
+      {
+        "amount_text": "10 ETH refunded twice after a one-block Ethereum reorg; extra 10 ETH returned by the recipient",
+        "amount_usd_text": null,
+        "source_id": "bir_src_000465",
+        "basis": "contemporaneous reporting of THORChain's incident statement",
+        "usd_valuation_date": null,
+        "notes": "No USD figure recorded; the shortfall was restored."
+      }
+    ],
+    "recovery_status": "full_recovery",
+    "reimbursement_status": "not_applicable",
+    "restart_status": "partially_reopened",
+    "current_outcome": "active_after_incident",
+    "is_unresolved": false,
+    "unresolved_reason": [],
+    "affected_chains": [
+      "thorchain",
+      "ethereum",
+      "bitcoin",
+      "bnb-chain",
+      "solana",
+      "cosmos-interchain",
+      "tron",
+      "avalanche",
+      "base",
+      "unknown"
+    ],
+    "affected_assets": [
+      "eth"
+    ],
+    "attack_vector_category": "liquidity_or_accounting_failure",
+    "postmortem_available": "partial",
+    "known_unknowns": [
+      "Whether the same reorg-refund sequence could recur on other supported chains was flagged by THORChain as a residual risk; the reviewed sources do not establish a complete cross-chain remediation.",
+      "Cosmos Hub, BNB Smart Chain and Solana were still halted when trading resumed on November 3, 2026, and official November reporting lists Base trading halted since November 16; exact per-chain reopening dates are not established here."
+    ],
+    "conflicting_claims": [],
+    "notes": "Scoped to the October 31, 2026 reorg double-refund and the resulting precautionary pause. This is separate from the May 2026 GG20 TSS vault exploit and from the November 10, 2026 Rujira FIN contract exploit on the app layer, which is not merged into this record.",
     "duplicate_of": null,
     "merged_into": null,
     "split_from": null,
