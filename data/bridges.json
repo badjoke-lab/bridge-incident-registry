@@ -516,13 +516,13 @@
     ],
     "canonical_name": "THORChain",
     "type": "interoperability_protocol",
-    "status": "paused",
-    "summary": "THORChain is a cross-chain liquidity network and native-asset exchange protocol. It is included because two ETH Router exploits in July 2021 caused a combined protocol insolvency of about $16 million, and a separate May 2026 GG20 TSS exploit drained approximately $10.7 million from an Asgard vault. Normal trading remained temporarily paused at the latest review.",
+    "status": "active",
+    "summary": "THORChain is a cross-chain liquidity network and native-asset exchange protocol. It is included because two ETH Router exploits in July 2021 caused a combined protocol insolvency of about $16 million, and a separate May 2026 GG20 TSS exploit drained approximately $10.7 million from one Asgard vault. Trading restarted on June 22, 2026 after a five-week halt; the financial recovery from the May 2026 loss remained unresolved in later official reporting.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
-    "last_reviewed_at": "2026-06-15",
-    "last_verified_at": "2026-06-15",
+    "last_reviewed_at": "2026-12-09",
+    "last_verified_at": "2026-12-09",
     "aliases": [
       "THORChain Network",
       "THORChain DEX"
@@ -569,7 +569,7 @@
     "replacement_bridge_id": null,
     "duplicate_of": null,
     "merged_into": null,
-    "notes": "The 2021 router losses were covered through treasury-led recovery and the network later reopened. The May 2026 vault loss remains under investigation and governance-led recovery review. The official site and June 11 restart update still described trading as temporarily paused at verification time."
+    "notes": "The 2021 router losses were covered through treasury-led recovery and the network later reopened. After the May 2026 vault exploit, THORChain restarted trading on June 22, 2026 with patched TSS code under the ADR-028 recovery framework, while the financial recovery remained unresolved. A separate October 31, 2026 Ethereum reorg double-refund incident paused most chains until trading resumed on November 3, 2026; official November reporting still listed Base trading halted since November 16 and the Rujira app layer halted at month end."
   },
   {
     "id": "bir_bridge_000011",
