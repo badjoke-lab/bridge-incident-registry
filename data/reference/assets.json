@@ -267,5 +267,11 @@
     "aliases": [
       "Arbitrum token"
     ]
+  },
+  "ape": {
+    "display_name": "APE",
+    "aliases": [
+      "ApeCoin"
+    ]
   }
 }
