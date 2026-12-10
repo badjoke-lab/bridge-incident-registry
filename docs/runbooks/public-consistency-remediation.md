@@ -6,10 +6,10 @@ Updated: 2026-08-03
 ## Current canonical and production baseline
 
 ```text
-Bridges   84
-Incidents   69
-Events   290
-Evidence   468
+Bridges   85
+Incidents   70
+Events   292
+Evidence   473
 Archived evidence 130
 HTML routes        72
 Redirects          74

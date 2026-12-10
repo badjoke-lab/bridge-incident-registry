@@ -259,5 +259,11 @@
       "TRON",
       "Tron Network"
     ]
+  },
+  "apechain": {
+    "display_name": "ApeChain",
+    "aliases": [
+      "ApeChain mainnet"
+    ]
   }
 }
