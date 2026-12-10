@@ -9502,5 +9502,39 @@
     "notes": "Return was confirmed in THORChain's November 1, 2026 statement as quoted in contemporaneous reporting; the exact return timestamp is not established.",
     "duplicate_of": null,
     "merged_into": null
+  },
+  {
+    "id": "bir_ev_000290",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000066",
+    "event_type": "other",
+    "event_date": "2026-12-07",
+    "event_date_precision": "day",
+    "title": "Incident report Part 3: security hardening and steps to technical relaunch",
+    "description": "Part 3 of the incident report, published December 7, 2026, set out the technical work required before relaunch. Every active validator runs engine 2.3.9, built on libzmq 4.3.4, which fixes the flaw used in the exploit, and validators have been migrating to new hardware and rotating keys and credentials. Key items selected for delivery within the following two weeks include restricting validator connections to keyholders and key-generation participants, a runtime upgrade reconciling account balances against vault holdings with a full reset of on-chain loans, positions and orders, dependency review, and moving key shares into a separate signing process with encryption at rest. Boost, Stablecoin Strategies and Lending will remain disabled at relaunch to reduce surface area. No relaunch date was given; financial recovery plans were still being finalised and were left to later reports.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "medium",
+    "status_effect": "Hardening and relaunch steps published; protocol remains paused with no relaunch date",
+    "source_count": 1,
+    "sort_order": 50,
+    "amount_text": null,
+    "recovered_amount_text": null,
+    "reimbursement_status": "announced",
+    "restart_status": "paused",
+    "affected_chains": [
+      "bitcoin",
+      "ethereum"
+    ],
+    "affected_assets": [
+      "btc",
+      "eth",
+      "usdc",
+      "usdt"
+    ],
+    "notes": "The two-week window covers selected engineering items to facilitate a secure relaunch; it is not a confirmed relaunch date. Per-group financial recovery terms remain unpublished.",
+    "duplicate_of": null,
+    "merged_into": null
   }
 ]

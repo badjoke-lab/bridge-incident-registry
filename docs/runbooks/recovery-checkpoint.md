@@ -10,8 +10,8 @@ GitHub state and canonical JSON are authoritative. Completed merge SHAs and run 
 ```text
 Bridges   84
 Incidents   69
-Events   289
-Evidence   467
+Events   290
+Evidence   468
 Canonical HTML routes    89
 Legacy redirects         80
 Series records           81
