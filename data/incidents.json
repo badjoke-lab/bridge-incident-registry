@@ -5122,7 +5122,7 @@
     "incident_date": "2026-12-02",
     "incident_date_precision": "day",
     "incident_type": "exploit",
-    "summary": "On December 2, 2026, an attacker exploited a native-yield accounting bug in ApeChain node software: when a yield-delegate contract self-destructed inside a call that then reverted, the delegate's yield debt had been reset to zero without a journal entry, so the revert restored the balance but not the debt. Twenty-eight rounds in one transaction doubled 1 APE to 268,435,456 APE that was never issued. The same transaction bridged 138,000,000 APE to Ethereum through the LayerZero OFT route, and the Ethereum adapter released 138,000,000 real APE from ApeCoin Staking, about $9.87 million. About 132 million APE was sold the same day. ApeChain halted about 25 minutes after the exploit transaction; roughly 130.4 million created APE remained on ApeChain and was later removed through a governed state change. A patch journaling the debt reset was prepared, ApeChain restarted on December 8, 2026, and Yuga Labs deposited 138,000,000 APE from its treasury into the Ethereum bridge reserve on December 9, 2026. The attacker has not returned the sold APE.",
+    "summary": "On December 2, 2026, an attacker exploited a native-yield accounting bug in ApeChain node software: a yield delegate's debt was reset to zero without a journal entry, so a reverted call restored the balance but not the debt. Twenty-eight rounds in one transaction doubled 1 APE to 268,435,456 APE. The same transaction bridged 138,000,000 APE to Ethereum, and the adapter released 138,000,000 real APE from ApeCoin Staking, about $9.87 million; about 132 million APE was sold the same day. ApeChain halted about 25 minutes later. After a patch, it restarted on December 8, 2026, the attacker's remaining balance was removed, and the operator deposited 138,000,000 APE from its treasury into the Ethereum reserve on December 9. The sold APE has not been returned.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
@@ -5134,14 +5134,14 @@
     "reported_loss_usd": 9870000,
     "reported_loss_usd_min": null,
     "reported_loss_usd_max": null,
-    "reported_loss_text": "138,000,000 APE released from the Ethereum bridge reserve on December 2, 2026, valued at about $9.87 million when flagged; Yuga Labs priced the same APE at $9,895,980 in its on-chain bounty terms. The 268,435,456 APE created on ApeChain measures the bug, not the loss.",
+    "reported_loss_text": "138,000,000 APE released from the Ethereum bridge reserve, about $9.87 million when flagged; operator bounty terms priced it at $9,895,980. The 268,435,456 APE created on ApeChain measures the bug, not the loss.",
     "reported_loss_assets": [
       "ape"
     ],
     "usd_valuation_date": "2026-12-02",
     "loss_amount_basis": "on-chain Ethereum release transaction and contemporaneous valuation; operator bounty terms priced the 138,000,000 APE at $9,895,980",
     "amount_confidence": "high",
-    "amount_note": "The loss is the 138,000,000 real APE released on Ethereum. About 130.4 million created APE stayed on ApeChain, was frozen, and was removed at restart; it is not counted as loss. The reserve was replenished from the operator treasury on December 9, 2026, which is reimbursement, not attacker recovery.",
+    "amount_note": "Loss is the 138,000,000 real APE released on Ethereum. About 130.4 million created APE stayed on ApeChain and was removed at restart. Treasury replenishment is reimbursement, not attacker recovery.",
     "amount_claims": [
       {
         "amount_text": "138,000,000 APE released from ApeCoin Staking to the attacker on Ethereum",
@@ -5158,8 +5158,8 @@
     "current_outcome": "limited_after_incident",
     "is_unresolved": true,
     "unresolved_reason": [
-      "The attacker has not been identified and the sold APE and sale proceeds have not been returned; a 10 percent bounty deadline on December 4, 2026 lapsed without a return.",
-      "Full restoration of all cross-chain routes after the December 8, 2026 restart had not been independently confirmed at review."
+      "Attacker unidentified; sold APE and proceeds not returned (December 4, 2026 bounty deadline lapsed).",
+      "Full route restoration after restart not independently confirmed at review."
     ],
     "affected_chains": [
       "apechain",
@@ -5171,11 +5171,11 @@
     "attack_vector_category": "liquidity_or_accounting_failure",
     "postmortem_available": "available",
     "known_unknowns": [
-      "How long the bug was live is not settled: the post-mortem dates it to at least April 2026 and possibly since ApeChain launched in October 2024.",
-      "Whether every cross-chain route and third-party integration had fully resumed by December 11, 2026 is not established in the reviewed sources."
+      "How long the bug was live is unsettled: at least since April 2026, possibly since ApeChain launched in October 2024.",
+      "Whether every cross-chain route had fully resumed by December 11, 2026 is not established."
     ],
     "conflicting_claims": [],
-    "notes": "The vulnerability was in ApeChain's native-yield node accounting, not in the APE token, the bridge adapter contracts, or LayerZero messaging, which delivered a message that was true on the source chain. The bridge is recorded because the reserve release on Ethereum is the realized loss.",
+    "notes": "The vulnerability was in ApeChain native-yield node accounting, not the APE token, bridge adapter, or LayerZero messaging. The bridge is recorded because the Ethereum reserve release is the realized loss.",
     "duplicate_of": null,
     "merged_into": null,
     "split_from": null,

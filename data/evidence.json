@@ -14392,7 +14392,7 @@
     "claim_scope": "amount",
     "is_primary": true,
     "is_official_domain": false,
-    "notes": "Primary on-chain record of the December 2, 2026 Ethereum transaction in which the bridge adapter released 138,000,000 APE from ApeCoin Staking to the attacker, about 85 seconds after the ApeChain exploit transaction."
+    "notes": "Primary on-chain record of the December 2, 2026 release of 138,000,000 APE from ApeCoin Staking to the attacker."
   },
   {
     "archived_url": null,
@@ -14423,7 +14423,7 @@
     "claim_scope": "root_cause",
     "is_primary": true,
     "is_official_domain": false,
-    "notes": "First-party node-software fix: SelfDestruct had set the yield debt to zero with a direct write, so a revert restored fixed amount and shares but left debt at zero and a yield delegate kept an unbacked balance. The commit appends a debtChange journal entry before the write and adds a regression test. Forks were opened publicly on December 5, 2026."
+    "notes": "First-party fix: SelfDestruct set yield debt to zero by direct write, so a revert left debt at zero and a delegate kept an unbacked balance. The commit journals the debt reset and adds a regression test."
   },
   {
     "archived_url": null,
@@ -14454,7 +14454,7 @@
     "claim_scope": "incident_case",
     "is_primary": false,
     "is_official_domain": false,
-    "notes": "Independent reconstruction from the operator post-mortem, the public fix commits, and ApeChain and Ethereum block data: 28 doublings to 268,435,456 APE, 138,000,000 APE released on Ethereum at 18:04 UTC on December 2, 2026, about 132 million APE sold the same day, chain halt at 18:29 UTC, and the unjournaled debt reset as root cause."
+    "notes": "Independent reconstruction from the operator post-mortem, public fix commits, and block data: 28 doublings, 138,000,000 APE released, about 132 million sold, chain halt, and root cause."
   },
   {
     "archived_url": null,
@@ -14485,7 +14485,7 @@
     "claim_scope": "restart",
     "is_primary": false,
     "is_official_domain": false,
-    "notes": "Contemporaneous report of the operator update: restart targeted for December 8, 2026, attacker frozen balance to be removed at restart, and 138,000,000 APE held in the operator multisig to cover the Ethereum release."
+    "notes": "Report of the operator update: December 8, 2026 restart target, attacker balance removal, and 138,000,000 APE in the operator multisig to cover the release."
   },
   {
     "archived_url": null,
@@ -14516,6 +14516,6 @@
     "claim_scope": "recovery",
     "is_primary": false,
     "is_official_domain": false,
-    "notes": "Report that node operators upgraded to v3.12.4 for the December 8, 2026 restart and that on December 9, 2026 the operator deposited 138,000,000 APE from its multisig into the Ethereum bridge reserves, after which LayerZero and Relay reported normal message delivery."
+    "notes": "Report of the December 8, 2026 restart and the December 9 deposit of 138,000,000 APE into the Ethereum bridge reserves, with LayerZero and Relay reported normal."
   }
 ]

@@ -4684,7 +4684,7 @@
     "canonical_name": "ApeChain APE Bridge",
     "type": "canonical_bridge",
     "status": "limited",
-    "summary": "The ApeChain APE bridge moves APE between Ethereum and ApeChain through a LayerZero OFT adapter; APE bridged to ApeChain is held in ApeCoin Staking on Ethereum and released when APE is bridged back. On December 2, 2026, a native-yield accounting bug in ApeChain node software let an attacker inflate 1 APE to 268,435,456 APE in one transaction and bridge 138,000,000 APE to Ethereum, where the adapter released 138,000,000 real APE from staking, about $9.87 million at the time. ApeChain halted the same day, restarted on December 8 after a patch and removal of the attacker's remaining balance, and Yuga Labs deposited 138,000,000 APE from its treasury into the Ethereum bridge reserve on December 9, 2026. The fault was in the chain's yield accounting, not in the APE token or the LayerZero messaging contracts.",
+    "summary": "The ApeChain APE bridge moves APE between Ethereum and ApeChain through a LayerZero OFT adapter, with bridged APE held in ApeCoin Staking on Ethereum. On December 2, 2026, a native-yield accounting bug in ApeChain node software let an attacker inflate 1 APE to 268,435,456 APE and bridge 138,000,000 APE to Ethereum, where the adapter released 138,000,000 real APE from staking, about $9.87 million. ApeChain halted the same day, restarted on December 8 after a patch, and the operator replenished the Ethereum reserve with 138,000,000 APE from its treasury on December 9, 2026. The fault was in chain yield accounting, not the APE token or LayerZero contracts.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
@@ -4727,6 +4727,6 @@
     "replacement_bridge_id": null,
     "duplicate_of": null,
     "merged_into": null,
-    "notes": "Status is limited rather than active: ApeChain restarted on December 8, 2026 and the Ethereum reserve was replenished on December 9, with LayerZero and Relay routes reported delivering normally, but full restoration of all cross-chain routes had not been independently confirmed at the December 11, 2026 review. The sold APE has not been recovered from the attacker; the reserve was made whole from the operator treasury instead."
+    "notes": "Status is limited: the chain restarted and the reserve was replenished, with LayerZero and Relay routes reported normal, but full restoration of all routes was not independently confirmed at the December 11, 2026 review. The sold APE was not recovered from the attacker; the reserve was made whole from the operator treasury."
   }
 ]

@@ -9545,7 +9545,7 @@
     "event_date": "2026-12-02",
     "event_date_precision": "day",
     "title": "Native-yield bug inflates 1 APE to 268M; 138M APE drained from Ethereum bridge reserve",
-    "description": "At 18:03 UTC on December 2, 2026, one ApeChain transaction ran 28 delegate, self-destruct and revert rounds that doubled 1 APE to 268,435,456 APE, exploiting a yield-debt reset that was not journaled and therefore survived reverts. The same transaction sent 138,000,000 APE to Ethereum through the LayerZero OFT bridge; at 18:04 UTC the Ethereum adapter released 138,000,000 real APE from ApeCoin Staking to the attacker, about $9.87 million. About 132 million APE was sold through DEX aggregators the same day. ApeChain produced its last block at 18:29 UTC and remained halted while a patch was prepared.",
+    "description": "At 18:03 UTC on December 2, 2026, one ApeChain transaction ran 28 delegate, self-destruct and revert rounds that doubled 1 APE to 268,435,456 APE, exploiting a yield-debt reset that was not journaled. The same transaction sent 138,000,000 APE to Ethereum through the LayerZero OFT bridge; at 18:04 UTC the adapter released 138,000,000 real APE from ApeCoin Staking, about $9.87 million. About 132 million APE was sold the same day. ApeChain halted at 18:29 UTC.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
@@ -9564,7 +9564,7 @@
     "affected_assets": [
       "ape"
     ],
-    "notes": "The 268,435,456 APE created on ApeChain is the bug measure, not the loss; about 130.4 million of it remained on ApeChain and was frozen. The fault was in chain yield accounting, not the token or bridge contracts.",
+    "notes": "The created 268,435,456 APE is the bug measure, not the loss; about 130.4 million remained on ApeChain and was frozen.",
     "duplicate_of": null,
     "merged_into": null
   },
@@ -9576,7 +9576,7 @@
     "event_date": "2026-12-09",
     "event_date_precision": "day",
     "title": "ApeChain restarts and operator treasury replenishes 138M APE bridge reserve",
-    "description": "A fix that journals the yield-debt reset in SelfDestruct, so a reverted call restores the debt, was prepared in the ApeChain node software and tested on testnet before mainnet restart. ApeChain resumed block production on December 8, 2026 after node operators upgraded, and the attacker's remaining roughly 130 million APE balance on ApeChain was removed through a governed state change. On December 9, 2026, Yuga Labs deposited 138,000,000 APE from its treasury multisig into the Ethereum bridge reserve, restoring the backing drained on December 2; LayerZero and Relay routes were reported delivering normally after the refill. The sold APE was not recovered from the attacker.",
+    "description": "A fix journaling the yield-debt reset in SelfDestruct was tested on testnet before restart. ApeChain resumed on December 8, 2026, and the attacker's remaining roughly 130 million APE balance was removed through a governed state change. On December 9, 2026, the operator deposited 138,000,000 APE from its treasury multisig into the Ethereum bridge reserve; LayerZero and Relay routes were reported delivering normally after the refill. The sold APE was not recovered.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
@@ -9595,7 +9595,7 @@
     "affected_assets": [
       "ape"
     ],
-    "notes": "The fix commit is dated December 2, 2026 in the public repository and the forks were opened on December 5; restart and refill dates are as reported contemporaneously. Full restoration of every cross-chain route was not independently confirmed at the December 11, 2026 review.",
+    "notes": "The fix commit is dated December 2, 2026; forks opened December 5. Full route restoration was not independently confirmed at review.",
     "duplicate_of": null,
     "merged_into": null
   }
