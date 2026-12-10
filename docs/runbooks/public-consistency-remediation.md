@@ -8,8 +8,8 @@ Updated: 2026-08-03
 ```text
 Bridges   84
 Incidents   69
-Events   289
-Evidence   467
+Events   290
+Evidence   468
 Archived evidence 130
 HTML routes        72
 Redirects          74
