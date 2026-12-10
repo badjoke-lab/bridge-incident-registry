@@ -14427,7 +14427,7 @@
   },
   {
     "archived_url": null,
-    "published_at_precision": "unknown",
+    "published_at_precision": "day",
     "reliability": "high",
     "url_status": "live",
     "accessed_at": "2026-12-11",
@@ -14449,7 +14449,7 @@
     "title": "ApeChain Hack: How a $9.87M Exploit Drained the APE Bridge",
     "url": "https://www.certora.com/blog/apechain-exploit-balance-doubling-attack",
     "publisher": "Certora",
-    "published_at": null,
+    "published_at": "2026-12-10",
     "source_tier": "tier_1",
     "claim_scope": "incident_case",
     "is_primary": false,

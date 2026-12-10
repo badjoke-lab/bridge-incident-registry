@@ -9551,7 +9551,7 @@
     "update_status": "current",
     "impact_level": "high",
     "status_effect": "Bridge reserve drained on Ethereum; ApeChain halted the same day",
-    "source_count": 3,
+    "source_count": 2,
     "sort_order": 10,
     "amount_text": "138,000,000 APE (about $9.87 million)",
     "recovered_amount_text": null,
