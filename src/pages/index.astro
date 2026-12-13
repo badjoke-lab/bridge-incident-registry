@@ -19,7 +19,7 @@ const recentAftermath = [...registryData.events]
   .sort((a, b) => b.event_date.localeCompare(a.event_date))
   .slice(0, 6);
 const landmarkSlugs = ["ronin-bridge-2022-validator-key-compromise","wormhole-2022-weth-mint-exploit","nomad-bridge-2022-message-verification-exploit","harmony-horizon-bridge-2022-exploit","poly-network-2021-cross-chain-exploit","multichain-2023-abnormal-mpc-outflows","bsc-token-hub-2022-forged-proof-exploit","orbit-bridge-2024-ethereum-vault-exploit"];
-const landmarkIncidents = landmarkSlugs.map((slug) => registryData.incidents.find((incident) => incident.slug === slug)).filter(Boolean);
+const landmarkIncidents = registryData.incidents.filter((incident) => landmarkSlugs.includes(incident.slug)).sort((a,b)=>landmarkSlugs.indexOf(a.slug)-landmarkSlugs.indexOf(b.slug));
 const site = Astro.site ?? new URL("https://bridge-incident-registry.pages.dev");
 const datasetJsonLd = {
   "@type": "Dataset",
