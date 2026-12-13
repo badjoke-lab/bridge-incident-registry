@@ -18,6 +18,8 @@ const recentAftermath = [...registryData.events]
   .filter((event) => aftermathTypes.has(event.event_type) || [...aftermathTypes].some((type) => String(event.event_type).includes(type)))
   .sort((a, b) => b.event_date.localeCompare(a.event_date))
   .slice(0, 6);
+const landmarkSlugs = ["ronin-bridge-2022-validator-key-compromise","wormhole-2022-weth-mint-exploit","nomad-bridge-2022-message-verification-exploit","harmony-horizon-bridge-2022-exploit","poly-network-2021-cross-chain-exploit","multichain-2023-abnormal-mpc-outflows","bsc-token-hub-2022-forged-proof-exploit","orbit-bridge-2024-ethereum-vault-exploit"];
+const landmarkIncidents = registryData.incidents.filter((incident) => landmarkSlugs.includes(incident.slug)).sort((a,b)=>landmarkSlugs.indexOf(a.slug)-landmarkSlugs.indexOf(b.slug));
 const site = Astro.site ?? new URL("https://bridge-incident-registry.pages.dev");
 const datasetJsonLd = {
   "@type": "Dataset",
@@ -64,6 +66,12 @@ const datasetJsonLd = {
       const incident = registryData.incidents.find((item) => item.id === event.incident_id);
       return <a class="home-record-card" href={incident ? `/incident/${incident.slug}/` : "/incidents/"}><strong>{event.title}</strong><span>{formatLabel(event.event_type)} · {formatDateWithPrecision(event.event_date, event.event_date_precision)}</span><p>{event.description}</p></a>;
     })}</div> : <p class="notice">No reviewed aftermath event currently matches the recovery, reimbursement, restart, migration, or shutdown categories.</p>}
+  </section>
+
+  <section class="home-section" aria-labelledby="landmark-title">
+    <div class="home-section-header"><div><div class="kicker">Landmark cases</div><h2 id="landmark-title">Major bridge incidents and their aftermath</h2></div><a href="/incidents/">Browse all incidents →</a></div>
+    <p>These widely reported bridge exploits are recorded with their post-incident outcomes — whether the bridge paused, recovered, reimbursed users, reopened, migrated, or shut down — each claim tied to sourced evidence. The registry covers {counts.bridges} bridges and {counts.incidents} incidents in total; counts describe this reviewed registry, not a census of all bridges.</p>
+    <ul>{landmarkIncidents.map((incident) => <li><a href={`/incident/${incident.slug}/`}>{incident.title}</a> · {formatDateWithPrecision(incident.incident_date, incident.incident_date_precision)} · {formatLabel(incident.current_outcome ?? "unknown")}</li>)}</ul>
   </section>
 
   <section class="panel-grid" aria-label="Registry focus">
