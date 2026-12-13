@@ -71,7 +71,7 @@ const datasetJsonLd = {
   <section class="home-section" aria-labelledby="landmark-title">
     <div class="home-section-header"><div><div class="kicker">Landmark cases</div><h2 id="landmark-title">Major bridge incidents and their aftermath</h2></div><a href="/incidents/">Browse all incidents →</a></div>
     <p>These widely reported bridge exploits are recorded with their post-incident outcomes — whether the bridge paused, recovered, reimbursed users, reopened, migrated, or shut down — each claim tied to sourced evidence. The registry covers {counts.bridges} bridges and {counts.incidents} incidents in total; counts describe this reviewed registry, not a census of all bridges.</p>
-    <div class="home-card-grid">{landmarkIncidents.map((incident) => { const bridge = bridgeById.get(incident.bridge_id); return <a class="home-record-card" href={`/incident/${incident.slug}/`}><strong>{incident.title}</strong><span>{bridge?.canonical_name ?? incident.bridge_id} · {formatDateWithPrecision(incident.incident_date, incident.incident_date_precision)} · {formatLabel(incident.current_outcome ?? "unknown")}</span><p>{incident.summary}</p></a>; })}</div>
+    <ul>{landmarkIncidents.map((incident) => <li><a href={`/incident/${incident.slug}/`}>{incident.title}</a> · {formatDateWithPrecision(incident.incident_date, incident.incident_date_precision)} · {formatLabel(incident.current_outcome ?? "unknown")}</li>)}</ul>
   </section>
 
   <section class="panel-grid" aria-label="Registry focus">
