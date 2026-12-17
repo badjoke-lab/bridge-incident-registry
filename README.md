@@ -7,8 +7,22 @@ Bridge Incident Registry tracks what happened after bridge incidents: pauses, re
 ## Live site
 
 - **Site**: https://bir.badjoke-lab.com/
+- **Incidents**: https://bir.badjoke-lab.com/incidents/ — every recorded incident case, each with its aftermath timeline and evidence.
+- **Bridges**: https://bir.badjoke-lab.com/bridges/ — every bridge entity, including bridges with no incident case; bridge pages carry a Bridge timeline of bridge-level events such as pauses, migrations, and shutdowns, each with the sources that support it.
+- **Compare**: https://bir.badjoke-lab.com/compare/
 - **Statistics**: https://bir.badjoke-lab.com/stats/
 - **Incident statistics**: https://bir.badjoke-lab.com/stats/incident-statistics/ — year-by-year incident counts, recorded loss coverage and the largest recorded losses, cause classifications, and recovery, reimbursement, restart, and outcome tracking, based on the incidents recorded in this registry.
+- **Public data**: https://bir.badjoke-lab.com/data/manifest.json — the machine-readable contract for the canonical datasets; see [Machine-readable public layer](#machine-readable-public-layer) below.
+
+Bridge Incident Registry is one of the Crypto Registry Network ledgers. The others:
+
+- [Wallet Lifecycle Registry](https://wlr.badjoke-lab.com/) — cryptocurrency wallets and products.
+- [Historical Exchange Index](https://hei.badjoke-lab.com/) — crypto exchanges.
+- [Stable or Gone](https://www.stableorgone.com/) — stablecoin lifecycles.
+- [Crypto Yield Archive](https://cya.badjoke-lab.com/) — lending and yield platforms.
+- [Crypto Card Lifecycle Registry](https://cclr.badjoke-lab.com/) — crypto card programs and their payment infrastructure.
+
+New registrations and significant updates across the network are posted to Bluesky: https://bsky.app/profile/cryptoregnet.bsky.social
 
 ## What this is
 
@@ -39,7 +53,7 @@ The static registry application, four-record canonical model, validation pipelin
 
 Phase 2 record expansion is complete through Batch 7. Source-count remediation is complete with permanent exact-equality CI. A source-quality no-regression baseline is active. Event Tier 1 remediation, the Nerve source review boundary, Archive Capture Batches 1 through 18, and Deferred Archive Retries 01 and 02 are complete and production-verified. Deferred Retries 03–04 exhausted the fresh retry pool without new approvals. Event Primary Remediations 01 and 02 are production-verified. Remediation 02 added three reviewed event-scoped first-party evidence records without introducing new unique source URLs.
 
-Canonical evidence is now 316. Event primary gaps remain 11 and event Tier 1 gaps remain six; the sole incident-level primary/Tier 1 gap remains evidence-blocked rather than being filled by weaker sources. Primary evidence is 224 / 316, Tier 1 evidence is 241 / 316, and 130 evidence records include verified archive URLs. Unique archive-risk queues remain capped at 15 terminal and 16 risky-host URLs.
+Record expansion continued after that remediation sequence, so the corpus is larger than the counts those audits closed on; the baseline did not move with it. Canonical evidence is now 473. Event primary gaps remain 11 and event Tier 1 gaps remain six — the same six reviewed secondary records named in the final event Tier 1 review, so no event Tier 1 gap is unreviewed — and the sole incident-level primary/Tier 1 gap remains evidence-blocked rather than being filled by weaker sources. Primary evidence is 346 / 473, Tier 1 evidence is 375 / 473, and 161 evidence records include verified archive URLs. Unique archive-risk queues remain capped at 15 terminal and 16 risky-host URLs. `scripts/check-source-quality-baseline.mjs` recomputes all of these figures from the canonical datasets and fails CI if any of them regresses, so they are not hand-maintained claims.
 
 Archive-risk metrics count normalized unique source URLs with exact-or-subdomain host matching. Duplicate evidence records sharing one source URL do not create duplicate preservation obligations. Current unresolved unarchived queues are 15 terminal unique URLs and 16 risky-host unique URLs.
 
@@ -47,7 +61,7 @@ Archive Batch 18 reviewed all nine remaining previously-unreviewed terminal/risk
 
 There is no untouched archive-review Batch 19. Deferred Retries 01–02 recovered three reviewed URLs; Retries 03–04 then exhausted all 12 not-recently-retried fresh URLs without another accepted mapping. The remaining reviewed-unarchived pool has already been explicitly retried under the current boundary and should not be immediately recycled.
 
-Production verification compares every transformed field in all four public datasets with the generated public contract. Counts and IDs alone cannot prove publication. The latest post-Verus read-only verifier again passed complete native field-level equality on its first attempt and also proved the derived Ledger Series adapter across all 82 JSON files. Cloudflare Pages preview deployment remains restricted to `none`.
+Production verification compares every transformed field in all four public datasets with the generated public contract. Counts and IDs alone cannot prove publication. The post-Verus read-only verifier of 2026-08-20 passed complete native field-level equality on its first attempt and also proved the derived Ledger Series adapter as it stood then; the adapter has since grown with the corpus and its published index now carries 155 records (85 bridges and 70 incidents). Cloudflare Pages preview deployment remains restricted to `none`.
 
 The public UI/support layer includes expanded incident and bridge discovery, filters, pagination, detail-page TOCs, Support, project navigation, representative desktop/mobile screenshot auditing, Compare, Stats, the shared BadJoke-Lab support-wallet presentation, and the machine-readable Ledger Series adapter.
 
@@ -69,13 +83,15 @@ Unknown URL status                0
 Events without primary           11
 Events without Tier 1             6
 Unreviewed event Tier 1 gaps       0
-Evidence with archived_url      130
+Evidence with archived_url      161
 Terminal unarchived URLs         15
 Risky-host unarchived URLs       16
 Canonical public content match    true
 ```
 
-Latest verified production checkpoint:
+The checkpoint below is the 2026-08-20 production audit, kept as a dated record of that verification. Its counts describe the corpus as it was then, not the corpus now; the canonical counts above are the current ones, and `https://bir.badjoke-lab.com/version.json` publishes them from the live build.
+
+Production checkpoint of 2026-08-20 (historical):
 
 ```text
 Canonical data PR       #330
@@ -232,14 +248,3 @@ Canonical data and generated machine-readable output are validated during the bu
 
 Never write canonical data directly to `main`. Candidate research, monitoring output, private notes, and temporary files must remain separate from reviewed canonical records.
 
-<!-- canonical-counts:batch20 -->
-Current canonical counts: Bridges 75 / Incidents 54 / Events 252 / Evidence 410.
-
-<!-- batch21-current-counts -->
-Current canonical counts: Bridges 77 / Incidents 56 / Events 257 / Evidence 415.
-
-<!-- batch21-heco-current-counts -->
-Current canonical counts: Bridges 78 / Incidents 57 / Events 258 / Evidence 417.
-
-<!-- batch21-icon-current-counts -->
-Current canonical counts: Bridges 82 / Incidents 63 / Events 272 / Evidence 437.
