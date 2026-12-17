@@ -6,7 +6,7 @@ import KeyValueList from "../../components/KeyValueList.astro";
 import MaturityChip from "../../components/MaturityChip.astro";
 import StatusChip from "../../components/StatusChip.astro";
 import UpdateStatusChip from "../../components/UpdateStatusChip.astro";
-import { getEvidenceForBridge, getIncidentsForBridge, registryData } from "../../lib/data";
+import { getBridgeLevelEvents, getEvidenceForBridge, getIncidentsForBridge, registryData } from "../../lib/data";
 import { formatDateWithPrecision, formatLabel, joinLabels } from "../../lib/format";
 import { getAssetLabels, getChainLabels } from "../../lib/reference";
 import publicNotices from "../../../data/public-notices.json";
@@ -31,6 +31,7 @@ export function getStaticPaths() {
 const { bridge } = Astro.props;
 const incidents = getIncidentsForBridge(bridge.id).sort((a, b) => b.incident_date.localeCompare(a.incident_date));
 const evidence = getEvidenceForBridge(bridge.id);
+const bridgeEvents = getBridgeLevelEvents(bridge.id).sort((a, b) => a.event_date.localeCompare(b.event_date));
 const notices = (publicNotices as PublicNotice[]).filter((notice) => notice.public && notice.bridge_id === bridge.id);
 const chains = getChainLabels(bridge.primary_chains);
 const assets = getAssetLabels(bridge.primary_assets);
@@ -106,6 +107,21 @@ const facts = [
       ]} />
     </aside>
   </div>
+
+  {bridgeEvents.length > 0 && <section class="detail-panel">
+    <h2>Bridge timeline</h2>
+    <p class="detail-muted">Launch, migration, shutdown and other bridge-level events recorded for this bridge, in date order.{incidents.length > 0 && " Events that belong to a specific incident case appear in that incident's own timeline, linked under Incident cases below."}</p>
+    <ul class="detail-list">{bridgeEvents.map((event) => {
+      const sources = evidence.filter((source) => source.event_id === event.id);
+      return <li class="detail-card">
+        <p class="detail-card-title"><span>{event.title}</span><span>{formatDateWithPrecision(event.event_date, event.event_date_precision)}</span></p>
+        <p class="detail-muted">{event.description}</p>
+        <div class="detail-meta-line"><span>{formatLabel(event.event_type)}</span><span>{formatLabel(event.confidence)}</span></div>
+        {event.notes && <p class="detail-muted">{event.notes}</p>}
+        {sources.length > 0 && <p class="detail-muted">Evidence: {sources.map((source, index) => <><a href={source.url}>{source.title}</a>{index < sources.length - 1 ? " · " : ""}</>)}</p>}
+      </li>;
+    })}</ul>
+  </section>}
 
   <section class="detail-two-column" aria-label="Bridge related records">
     <div class="detail-panel">

@@ -29,6 +29,12 @@ export function getEventsForIncident(incidentId: string): BridgeEvent[] {
     .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.event_date.localeCompare(b.event_date));
 }
 
+export function getBridgeLevelEvents(bridgeId: string): BridgeEvent[] {
+  return registryData.events
+    .filter((event) => event.bridge_id === bridgeId && !event.incident_id)
+    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.event_date.localeCompare(b.event_date));
+}
+
 export function getEvidenceForIncident(incidentId: string): BridgeEvidence[] {
   return registryData.evidence.filter((source) => source.incident_id === incidentId);
 }
