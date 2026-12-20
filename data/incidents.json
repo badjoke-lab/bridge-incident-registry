@@ -4762,10 +4762,10 @@
     "current_outcome": "paused_long_term",
     "is_unresolved": true,
     "unresolved_reason": [
-      "The stolen funds have not been recovered; Chainflip said on December 15, 2026 that the stolen Bitcoin was still sitting untouched at the attacker's addresses, and the Ethereum assets were moved into Tornado Cash.",
-      "Recovery Fund terms are published and loss balances can be checked, but claims were not open when the recovery page was read on December 20, 2026, the 60% figure for non-swapper claims is a target rather than a guarantee, and there is no completion date.",
-      "Engine 2.3.11 is published, but an accessible first-party source has not yet confirmed that Chainflip's own deposits, withdrawals, liquidity provision or native swaps resumed; the December 18, 2026 update quoted in secondary reporting could not be read directly.",
-      "Chainflip states it is confident in the main attack vectors but has not confirmed the entire exploit chain with full confidence, and a detailed technical report is being withheld while guardrails are strengthened."
+      "The stolen funds have not been recovered; on December 15, 2026 the stolen Bitcoin was still untouched at the attacker's addresses, and the Ethereum assets went into Tornado Cash.",
+      "Recovery terms are published, but claims were not open on December 20, 2026, the 60% figure is a target rather than a guarantee, and there is no completion date.",
+      "Engine 2.3.11 is published, but no accessible first-party source yet confirms that Chainflip's own deposits, withdrawals, liquidity provision or native swaps resumed.",
+      "Chainflip is confident in the main attack vectors but has not confirmed the entire exploit chain, and a detailed technical report is withheld while guardrails are strengthened."
     ],
     "affected_chains": [
       "bitcoin",

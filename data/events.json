@@ -9607,7 +9607,7 @@
     "event_date": "2026-12-10",
     "event_date_precision": "day",
     "title": "Swap app resumes through SwapKit while the protocol stays paused",
-    "description": "Chainflip resumed swapping on swap.chainflip.io on December 10, 2026 through SwapKit, which routes each swap across other providers. Chainflip described this as a temporary replacement service that runs until its own services can be restored, and stated plainly that the Chainflip protocol itself stays paused while security hardening, reopening to liquidity providers and a recovery proposal continue. Launch limits included a $10,000 cap per swap, BTC-only deposit-channel swaps and no FLIP trading. The Crosschain Association intended to allocate all of the app's affiliate fee to the proposed user recovery fund while SwapKit routing runs, and SwapKit agreed to direct its own fee on those routes to the fund as well.",
+    "description": "Chainflip resumed swapping on swap.chainflip.io on December 10, 2026 through SwapKit, which routes each swap across other providers. It described this as a temporary replacement until its own services can be restored, and stated that the protocol itself stays paused while hardening, reopening to liquidity providers and a recovery proposal continue. Launch limits included a $10,000 cap per swap and no FLIP trading. The app's affiliate fee and SwapKit's own fee on those routes are both directed to the proposed user recovery fund.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
@@ -9629,7 +9629,7 @@
       "usdc",
       "usdt"
     ],
-    "notes": "SwapKit routing is not a restart of Chainflip's own vaults or validator network, so restart status stays paused. The December 10 post also said the recovery proposal had not been finalised at that point.",
+    "notes": "SwapKit routing is not a restart of Chainflip's own vaults, so restart status stays paused.",
     "duplicate_of": null,
     "merged_into": null
   },
@@ -9641,7 +9641,7 @@
     "event_date": "2026-12-15",
     "event_date_precision": "day",
     "title": "Recovery Fund terms published, with a balance checker and January claims",
-    "description": "On December 15, 2026, Chainflip published the terms of a protocol-managed Recovery Fund and opened a balance checker at chainflip.io/recovery. With accounting complete, it put the loss to users at about $12.3 million at prices at the time of the exploit. The fund opens with about $8.5 million of claims, roughly $1.0 million from 70 swaps and deposits that were in flight and about $7.5 million across 447 accounts that held assets in the protocol, while about $3.7 million of active liquidity-provider losses sit outside the fund under a separate recapitalisation programme. Chainflip Labs contributes 12.5 million FLIP from its treasury, vesting to claimants from the end of May 2027, and the fund also receives staking rewards, SwapKit-routed swap fees, planned Crosschain Association profit contributions and anything recovered from the attacker. Swappers are paid first, starting with claims under $5,000; the fund aims to repay swappers in full and at least 60% of other claims, which Chainflip calls a target rather than a guarantee, with no completion date. The claims site is due to open in January 2027, and affected users then have two months to join. Every open loan had to be closed, settled at prices from 06:41 UTC on November 21, and lending stays switched off at relaunch.",
+    "description": "On December 15, 2026, Chainflip published Recovery Fund terms and opened a balance checker. With accounting complete, it put user losses at about $12.3 million at exploit-time prices. The fund opens with about $8.5 million of claims — roughly $1.0 million from 70 in-flight swaps and deposits, and about $7.5 million across 447 accounts — while about $3.7 million of active liquidity-provider losses sit in a separate recapitalisation programme. Chainflip Labs contributes 12.5 million FLIP vesting from the end of May 2027, alongside staking rewards, swap fees, planned Association contributions and anything recovered. Swappers are paid first; the fund aims to repay them in full and at least 60% of other claims, a target rather than a guarantee, with no completion date. Claims are due in January 2027, with two months to join. Every open loan was closed at prices from 06:41 UTC on November 21.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
@@ -9663,7 +9663,7 @@
       "usdc",
       "usdt"
     ],
-    "notes": "Claims were not open when the recovery page was read on December 20, 2026, and Chainflip said the stolen Bitcoin was still sitting untouched at the attacker's addresses. The $12.3 million figure is the completed user-loss accounting; the incident record keeps the project's original about $12.6 million valuation of the assets taken, because the two figures measure different things.",
+    "notes": "Claims were not open on December 20, 2026, and the stolen Bitcoin was still at the attacker's addresses. The $12.3 million is user-loss accounting; this record keeps the original about $12.6 million valuation of the assets taken.",
     "duplicate_of": null,
     "merged_into": null
   },
@@ -9675,7 +9675,7 @@
     "event_date": "2026-12-16",
     "event_date_precision": "day",
     "title": "Engine 2.3.11 locks down validators and writes incident accounting on chain",
-    "description": "Chainflip published engine release 2.3.11 on December 16, 2026. Its network lockdown requires every validator to be managed by an operator, allows only governance to register operators, and removes operators that are not on the network's whitelist together with their validators and delegations, then removes validators that have no operator. The incident recovery accounting closes every pool order, trading strategy, loan, and lending and boost position, records each account's balance in the affected assets as a recovery balance, and records the affected vault balances in RecoveryFund. The release also backports upstream libzmq fixes to the engine's bundled library.",
+    "description": "Engine 2.3.11, published December 16, 2026, requires every validator to be managed by an operator, lets only governance register operators, and removes non-whitelisted operators with their validators and delegations. Its incident accounting closes every pool order, trading strategy, loan, and lending and boost position, records each account's affected-asset balance as a recovery balance, and records the affected vault balances in RecoveryFund. It also backports upstream libzmq fixes.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
@@ -9697,7 +9697,7 @@
       "usdc",
       "usdt"
     ],
-    "notes": "The release notes establish what the upgrade contains, not that the runtime upgrade took effect or that Chainflip's own deposits, withdrawals or native swaps resumed. Secondary reporting on December 18, 2026 quoted an official X update saying all chains were back online with deposits and withdrawals live and liquidity providers next; that post could not be read directly here and unarchived risky-host URLs are not used for new evidence, so restart status stays paused in this record until an accessible first-party source confirms the step.",
+    "notes": "The notes establish what the upgrade contains, not that it took effect or that native deposits, withdrawals or swaps resumed. Secondary reporting on December 18 quoted an official update saying deposits and withdrawals were live; that post could not be read directly, so restart status stays paused here.",
     "duplicate_of": null,
     "merged_into": null
   }
