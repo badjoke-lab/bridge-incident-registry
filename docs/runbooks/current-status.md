@@ -8,8 +8,8 @@ Updated: 2026-08-28
 ```text
 Bridges   85
 Incidents   70
-Events   292
-Evidence   473
+Events   295
+Evidence   476
 ```
 
 Ledger Series Phase 2 remains closed. Later reviewed maintenance added WanBridge, ChainConnect and separate May and July 2026 Verus-Ethereum Bridge incidents without reopening Phase 2.
