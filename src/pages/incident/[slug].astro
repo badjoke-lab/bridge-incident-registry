@@ -24,6 +24,30 @@ const conflictingClaims = incident.conflicting_claims ?? [];
 const chains = getChainLabels(incident.affected_chains);
 const assets = getAssetLabels(incident.affected_assets);
 const pageTitle = `${incident.title} - Bridge Incident Registry`;
+// Other cases on this bridge, then the nearest cases in time that carry the
+// same recorded attack category. Neighbours in date order keep the links
+// spread across the category instead of sending every case to the same few,
+// and an unknown category matches nothing because it records an absence.
+const sameBridgeIncidents = registryData.incidents
+  .filter((item) => item.bridge_id === incident.bridge_id && item.id !== incident.id)
+  .sort((a, b) => b.incident_date.localeCompare(a.incident_date));
+const category = incident.attack_vector_category;
+const categoryCases = category && category !== "unknown"
+  ? registryData.incidents
+      .filter((item) => item.attack_vector_category === category && item.bridge_id !== incident.bridge_id)
+      .sort((a, b) => a.incident_date.localeCompare(b.incident_date) || a.slug.localeCompare(b.slug))
+  : [];
+const before = categoryCases.filter((item) => item.incident_date < incident.incident_date).slice(-2);
+const after = categoryCases.filter((item) => item.incident_date >= incident.incident_date).slice(0, 4 - before.length);
+const sameCategoryIncidents = [...before, ...after].sort((a, b) => b.incident_date.localeCompare(a.incident_date));
+const bridgeName = (id: string) => registryData.bridges.find((item) => item.id === id)?.canonical_name ?? id;
+// Chronological neighbours across the whole registry. Cases whose category
+// is unique or unknown have no category match, and this keeps every case
+// reachable from the ones recorded just before and after it.
+const chronological = [...registryData.incidents].sort((a, b) => a.incident_date.localeCompare(b.incident_date) || a.slug.localeCompare(b.slug));
+const chronologicalIndex = chronological.findIndex((item) => item.id === incident.id);
+const previousCase = chronologicalIndex > 0 ? chronological[chronologicalIndex - 1] : null;
+const nextCase = chronologicalIndex >= 0 && chronologicalIndex < chronological.length - 1 ? chronological[chronologicalIndex + 1] : null;
 const site = Astro.site ?? new URL("https://bridge-incident-registry.pages.dev");
 const incidentJsonLd = {
   "@type": "Dataset",
@@ -116,6 +140,24 @@ const facts = [
       </li>)}</ul> : <EmptyState title="No linked evidence records." message="Evidence links will appear here after source records are added." />}
       {evidence.length > 0 && <p class="detail-muted">Source tiers describe evidence authority, not certainty for every claim. Tier 1 is the strongest source class; Tier 2 and Tier 3 provide progressively more secondary or supporting context. Source notes define what each record actually supports.</p>}
     </div>
+  </section>
+
+  <section class="detail-panel">
+    <h2>Related incident cases</h2>
+    {sameBridgeIncidents.length > 0 && <>
+      <h3>Other recorded incidents on {bridge?.canonical_name ?? "this bridge"}</h3>
+      <ul class="detail-list">{sameBridgeIncidents.map((item) => <li class="detail-card"><p class="detail-card-title"><a href={`/incident/${item.slug}/`}>{item.title}</a><span>{formatDateWithPrecision(item.incident_date, item.incident_date_precision)}</span></p><div class="detail-meta-line"><span>{formatLabel(item.incident_type)}</span><span>{item.reported_loss_usd_display ?? item.reported_loss_text ?? "Unknown loss"}</span><span>{formatLabel(item.current_outcome ?? "unknown")}</span><span>{item.is_unresolved ? "Unresolved" : "Final outcome known"}</span></div></li>)}</ul>
+    </>}
+    {sameCategoryIncidents.length > 0 && <>
+      <h3>Cases with the same recorded attack category: {formatLabel(category ?? "unknown")}</h3>
+      <p class="detail-muted">The nearest cases in time that this registry classifies the same way. A shared category describes how the bridges failed; it does not mean the same attacker, code, or cause was involved, and each case page states its own evidence.</p>
+      <ul class="detail-list">{sameCategoryIncidents.map((item) => <li class="detail-card"><p class="detail-card-title"><a href={`/incident/${item.slug}/`}>{item.title}</a><span>{formatDateWithPrecision(item.incident_date, item.incident_date_precision)}</span></p><div class="detail-meta-line"><span>{bridgeName(item.bridge_id)}</span><span>{item.reported_loss_usd_display ?? item.reported_loss_text ?? "Unknown loss"}</span><span>{formatLabel(item.current_outcome ?? "unknown")}</span><span>{item.is_unresolved ? "Unresolved" : "Final outcome known"}</span></div></li>)}</ul>
+    </>}
+    <h3>Recorded just before and after</h3>
+    <ul class="detail-list">
+      {previousCase && <li class="detail-card"><p class="detail-card-title"><a href={`/incident/${previousCase.slug}/`}>← {previousCase.title}</a><span>{formatDateWithPrecision(previousCase.incident_date, previousCase.incident_date_precision)}</span></p><div class="detail-meta-line"><span>{bridgeName(previousCase.bridge_id)}</span><span>Previous case in the registry</span></div></li>}
+      {nextCase && <li class="detail-card"><p class="detail-card-title"><a href={`/incident/${nextCase.slug}/`}>{nextCase.title} →</a><span>{formatDateWithPrecision(nextCase.incident_date, nextCase.incident_date_precision)}</span></p><div class="detail-meta-line"><span>{bridgeName(nextCase.bridge_id)}</span><span>Next case in the registry</span></div></li>}
+    </ul>
   </section>
 
   {knownUnknowns.length > 0 && <section class="detail-panel"><h2>Known unknowns</h2><ul class="detail-list">{knownUnknowns.map((item) => <li class="detail-muted">{item}</li>)}</ul></section>}

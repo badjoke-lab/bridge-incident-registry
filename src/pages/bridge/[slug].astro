@@ -36,11 +36,20 @@ const notices = (publicNotices as PublicNotice[]).filter((notice) => notice.publ
 const chains = getChainLabels(bridge.primary_chains);
 const assets = getAssetLabels(bridge.primary_assets);
 const pageTitle = `${bridge.canonical_name} - Bridge Incident Registry`;
+const aliases = bridge.aliases ?? [];
+// Recorded lineage only. The replacement pointer repeats the successor in
+// current data, so it appears separately only when it names another bridge.
+const lineage = [
+  { label: "Predecessor", target: registryData.bridges.find((item) => item.id === bridge.predecessor_id) },
+  { label: "Successor", target: registryData.bridges.find((item) => item.id === bridge.successor_id) },
+  { label: "Replacement bridge", target: bridge.replacement_bridge_id && bridge.replacement_bridge_id !== bridge.successor_id ? registryData.bridges.find((item) => item.id === bridge.replacement_bridge_id) : undefined }
+].filter((entry) => entry.target);
 const totalReportedLoss = incidents.reduce((sum, incident) => sum + (incident.reported_loss_usd ?? 0), 0);
 const site = Astro.site ?? new URL("https://bridge-incident-registry.pages.dev");
 const bridgeJsonLd = {
   "@type": "Dataset",
   name: bridge.canonical_name,
+  alternateName: aliases.length > 0 ? aliases : undefined,
   description: bridge.summary,
   identifier: bridge.id,
   url: new URL(`/bridge/${bridge.slug}/`, site).toString(),
@@ -73,7 +82,7 @@ const facts = [
   <section class="hero detail-hero">
     <div class="kicker">Bridge entity</div>
     <div class="detail-title-row">
-      <div><h1>{bridge.canonical_name}</h1><p class="lede">{bridge.summary}</p></div>
+      <div><h1>{bridge.canonical_name}</h1><p class="lede">{bridge.summary}</p>{aliases.length > 0 && <p class="detail-muted">Also known as: {aliases.join(", ")}</p>}</div>
       <div class="detail-chip-row" aria-label="Bridge status chips">
         <StatusChip status={bridge.status} />
         <MaturityChip maturity={bridge.record_maturity} />
@@ -133,6 +142,12 @@ const facts = [
       {evidence.length > 0 ? <ul class="detail-link-list">{evidence.map((source) => <li><a href={source.url}>{source.title}</a><div class="detail-muted">{source.publisher} · {formatLabel(source.source_tier)} · {formatDateWithPrecision(source.published_at, source.published_at_precision)}</div></li>)}</ul> : <EmptyState title="No linked evidence records." message="Evidence links will appear here after source records are added." />}
     </div>
   </section>
+
+  {lineage.length > 0 && <section class="detail-panel">
+    <h2>Predecessor and successor bridges</h2>
+    <p class="detail-muted">Each historical bridge keeps its own record, so a replacement links records together instead of merging them. These are the lineage links recorded for {bridge.canonical_name}.</p>
+    <ul class="detail-list">{lineage.map((entry) => <li class="detail-card"><p class="detail-card-title"><a href={`/bridge/${entry.target!.slug}/`}>{entry.target!.canonical_name}</a><span>{entry.label}</span></p><p class="detail-muted">{entry.target!.summary}</p><div class="detail-meta-line"><span>{formatLabel(entry.target!.status)}</span><span>{formatLabel(entry.target!.type)}</span></div></li>)}</ul>
+  </section>}
 
   {bridge.official_url && <Callout title="Official URL status">Official URL recorded as {bridge.official_url_status ?? "unknown"}: <a href={bridge.official_url}>{bridge.official_url}</a></Callout>}
 </BaseLayout>
