@@ -4715,7 +4715,7 @@
     "incident_date": "2026-11-21",
     "incident_date_precision": "day",
     "incident_type": "exploit",
-    "summary": "On November 21, 2026, an attacker who had registered a minimum-stake validator account used the resulting peer-to-peer access to exploit a use-after-free flaw in the libzmq library on validator machines, extracting enough vault key shares to sign transactions without the network. The attacker took 133.34425053 BTC from the Bitcoin vault and 520.2243399 ETH, 3,249,631.41 USDC and 758,141.33 USDT from the Ethereum vault, about $12.6 million in total. Governance forced key rotations and paused swaps, deposits and withdrawals that morning. The swap app returned on December 10 through SwapKit as a temporary replacement, Recovery Fund terms for about $8.5 million of claims followed on December 15, and engine 2.3.11 on December 16. Chainflip's own services aren't yet confirmed resumed first-party, so the protocol stays paused here.",
+    "summary": "On November 21, 2026, an attacker registered a minimum-stake validator account, then used that peer-to-peer access to exploit a use-after-free flaw in libzmq on validator machines and extract enough vault key shares to sign transactions without the network. About $12.6 million left the Bitcoin and Ethereum vaults, and governance paused swaps, deposits and withdrawals that morning. The swap app returned on December 10 through SwapKit, Recovery Fund terms followed on December 15, and engine 2.3.11 on December 16. Chainflip's own services aren't yet confirmed resumed first-party, so the protocol stays paused here.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
