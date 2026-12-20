@@ -4715,13 +4715,13 @@
     "incident_date": "2026-11-21",
     "incident_date_precision": "day",
     "incident_type": "exploit",
-    "summary": "On November 21, 2026, an attacker who had registered a minimum-stake validator account used the resulting peer-to-peer access to exploit a use-after-free flaw in the libzmq networking library running on validator machines and extracted enough vault key shares to sign transactions without the network. The attacker took 133.34425053 BTC from the Bitcoin vault and 520.2243399 ETH, 3,249,631.41 USDC and 758,141.33 USDT from the Ethereum vault, about $12.6 million in total and effectively the entire vault balance. Governance forced key rotations and paused swaps, deposits and withdrawals the same morning, and free LP balances on unaffected chains were returned as a precaution. The protocol remained paused at the December 10, 2026 review, with loss accounting complete, a protocol-managed user recovery fund planned but not yet implemented, and the December 7 Part 3 report setting out hardening steps required before relaunch without giving a relaunch date.",
+    "summary": "On November 21, 2026, an attacker registered a minimum-stake validator account, then used that peer-to-peer access to exploit a use-after-free flaw in libzmq on validator machines and extract enough vault key shares to sign transactions without the network. About $12.6 million left the Bitcoin and Ethereum vaults, and governance paused swaps, deposits and withdrawals that morning. The swap app returned on December 10 through SwapKit, Recovery Fund terms followed on December 15, and engine 2.3.11 on December 16. Chainflip's own services aren't yet confirmed resumed first-party, so the protocol stays paused here.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
-    "source_count": 7,
-    "last_reviewed_at": "2026-12-10",
-    "last_verified_at": "2026-12-10",
+    "source_count": 10,
+    "last_reviewed_at": "2026-12-20",
+    "last_verified_at": "2026-12-20",
     "is_major_incident": true,
     "reported_loss_usd_display": "About $12.6 million",
     "reported_loss_usd": 12600000,
@@ -4762,10 +4762,10 @@
     "current_outcome": "paused_long_term",
     "is_unresolved": true,
     "unresolved_reason": [
-      "The stolen funds have not been recovered; the BTC had not moved at the reviewed horizon and the Ethereum assets were moved into Tornado Cash.",
-      "The protocol-managed user recovery fund was planned in the November 27, 2026 report but had not been implemented, and per-group recovery proposals were still pending.",
-      "The protocol remained paused with no announced relaunch date; security review, validator replacement and hardening work were still in progress.",
-      "Chainflip states it is confident in the main attack vectors but has not confirmed the entire exploit chain with full confidence, and a detailed technical report is being withheld while guardrails are strengthened."
+      "The stolen funds have not been recovered; on December 15, 2026 the stolen Bitcoin was still untouched at the attacker's addresses, and the Ethereum assets went into Tornado Cash.",
+      "Recovery terms are published, but claims were not open on December 20, 2026, the 60% figure is a target rather than a guarantee, and there is no completion date.",
+      "Engine 2.3.11 is published, but no accessible first-party source yet confirms that Chainflip's own deposits, withdrawals, liquidity provision or native swaps resumed.",
+      "Chainflip is confident in the main attack vectors but has not confirmed the entire exploit chain, and a detailed technical report is withheld while guardrails are strengthened."
     ],
     "affected_chains": [
       "bitcoin",
@@ -4782,8 +4782,8 @@
     "known_unknowns": [
       "Attacker identity; Chainflip reports investigative leads and law-enforcement cooperation but no attribution.",
       "Final recovery outcome for the stolen BTC and the Tornado Cash deposits.",
-      "Final per-group recovery terms for swappers, liquidity providers and other affected account holders.",
-      "Relaunch date and the full set of hardening measures required before restart."
+      "How much the Recovery Fund ultimately pays each group, and when; payouts depend on swap volume, Association contributions and the FLIP price.",
+      "When Chainflip's own deposits, withdrawals, liquidity provision and native swaps resume, confirmed from an accessible first-party source."
     ],
     "conflicting_claims": [],
     "notes": "The incident is scoped to the Chainflip vaults and validator network. The flaw was in the third-party libzmq networking library used by validator software; Chainflip reports no flaw in the vault contracts, the threshold signature scheme, or State Chain logic. Free LP balances on unaffected chains were returned as a precaution; that return is separate from recovery of the stolen vault funds.",

@@ -53,7 +53,7 @@ The static registry application, four-record canonical model, validation pipelin
 
 Phase 2 record expansion is complete through Batch 7. Source-count remediation is complete with permanent exact-equality CI. A source-quality no-regression baseline is active. Event Tier 1 remediation, the Nerve source review boundary, Archive Capture Batches 1 through 18, and Deferred Archive Retries 01 and 02 are complete and production-verified. Deferred Retries 03–04 exhausted the fresh retry pool without new approvals. Event Primary Remediations 01 and 02 are production-verified. Remediation 02 added three reviewed event-scoped first-party evidence records without introducing new unique source URLs.
 
-Record expansion continued after that remediation sequence, so the corpus is larger than the counts those audits closed on; the baseline did not move with it. Canonical evidence is now 473. Event primary gaps remain 11 and event Tier 1 gaps remain six — the same six reviewed secondary records named in the final event Tier 1 review, so no event Tier 1 gap is unreviewed — and the sole incident-level primary/Tier 1 gap remains evidence-blocked rather than being filled by weaker sources. Primary evidence is 346 / 473, Tier 1 evidence is 375 / 473, and 161 evidence records include verified archive URLs. Unique archive-risk queues remain capped at 15 terminal and 16 risky-host URLs. `scripts/check-source-quality-baseline.mjs` recomputes all of these figures from the canonical datasets and fails CI if any of them regresses, so they are not hand-maintained claims.
+Record expansion continued after that remediation sequence, so the corpus is larger than the counts those audits closed on; the baseline did not move with it. Canonical evidence is now 476. Event primary gaps remain 11 and event Tier 1 gaps remain six — the same six reviewed secondary records named in the final event Tier 1 review, so no event Tier 1 gap is unreviewed — and the sole incident-level primary/Tier 1 gap remains evidence-blocked rather than being filled by weaker sources. Primary evidence is 349 / 476, Tier 1 evidence is 378 / 476, and 161 evidence records include verified archive URLs. Unique archive-risk queues remain capped at 15 terminal and 16 risky-host URLs. `scripts/check-source-quality-baseline.mjs` recomputes all of these figures from the canonical datasets and fails CI if any of them regresses, so they are not hand-maintained claims.
 
 Archive-risk metrics count normalized unique source URLs with exact-or-subdomain host matching. Duplicate evidence records sharing one source URL do not create duplicate preservation obligations. Current unresolved unarchived queues are 15 terminal unique URLs and 16 risky-host unique URLs.
 
@@ -70,8 +70,8 @@ Current canonical counts:
 ```text
 Bridges   85
 Incidents   70
-Events   292
-Evidence   473
+Events   295
+Evidence   476
 ```
 
 Current hard states:

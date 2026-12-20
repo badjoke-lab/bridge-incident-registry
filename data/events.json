@@ -9598,5 +9598,107 @@
     "notes": "The fix commit is dated December 2, 2026; forks opened December 5. Full route restoration was not independently confirmed at review.",
     "duplicate_of": null,
     "merged_into": null
+  },
+  {
+    "id": "bir_ev_000293",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000066",
+    "event_type": "partial_service_resumption",
+    "event_date": "2026-12-10",
+    "event_date_precision": "day",
+    "title": "Swap app resumes through SwapKit while the protocol stays paused",
+    "description": "Swapping resumed on swap.chainflip.io on December 10, 2026 through SwapKit, which routes swaps across other providers. Chainflip called it a temporary replacement until its own services return and said the protocol stays paused. A $10,000 per-swap cap applied at launch, and swap fees go to the proposed recovery fund.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "medium",
+    "status_effect": "Temporary third-party routing restored in the swap app; the Chainflip protocol remains paused",
+    "source_count": 1,
+    "sort_order": 60,
+    "amount_text": null,
+    "recovered_amount_text": null,
+    "reimbursement_status": "announced",
+    "restart_status": "paused",
+    "affected_chains": [
+      "bitcoin",
+      "ethereum"
+    ],
+    "affected_assets": [
+      "btc",
+      "eth",
+      "usdc",
+      "usdt"
+    ],
+    "notes": "Third-party routing isn't a restart of Chainflip's vaults.",
+    "duplicate_of": null,
+    "merged_into": null
+  },
+  {
+    "id": "bir_ev_000294",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000066",
+    "event_type": "compensation_plan_announced",
+    "event_date": "2026-12-15",
+    "event_date_precision": "day",
+    "title": "Recovery Fund terms published, with a balance checker and January claims",
+    "description": "On December 15, 2026, Chainflip published Recovery Fund terms and a balance checker. User losses come to about $12.3 million; the fund opens with about $8.5 million of claims, while about $3.7 million of active liquidity-provider losses sit in a separate programme. Chainflip Labs contributes 12.5 million FLIP vesting from May 2027. Swappers are paid first, at least 60% for other claims is a target rather than a guarantee, and there's no completion date. Claims are due in January 2027, with two months to join; every open loan was closed at exploit-time prices.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "major",
+    "status_effect": "Recovery terms and loss balances published; claims not yet open and nothing yet paid",
+    "source_count": 1,
+    "sort_order": 70,
+    "amount_text": "About $8.5 million of fund claims within about $12.3 million of user losses",
+    "recovered_amount_text": null,
+    "reimbursement_status": "announced",
+    "restart_status": "paused",
+    "affected_chains": [
+      "bitcoin",
+      "ethereum"
+    ],
+    "affected_assets": [
+      "btc",
+      "eth",
+      "usdc",
+      "usdt"
+    ],
+    "notes": "Claims weren't open on December 20, and the stolen Bitcoin was still at the attacker's addresses.",
+    "duplicate_of": null,
+    "merged_into": null
+  },
+  {
+    "id": "bir_ev_000295",
+    "bridge_id": "bir_bridge_000084",
+    "incident_id": "bir_inc_000066",
+    "event_type": "security_patch_released",
+    "event_date": "2026-12-16",
+    "event_date_precision": "day",
+    "title": "Engine 2.3.11 locks down validators and writes incident accounting on chain",
+    "description": "Engine 2.3.11, published December 16, 2026, requires every validator to sit under a governance-registered operator and removes non-whitelisted operators. Its incident accounting closes pool orders, strategies, loans and lending and boost positions, and records recovery balances on chain.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "high",
+    "status_effect": "Relaunch upgrade published; native deposits, withdrawals and swaps not confirmed from an accessible first-party source",
+    "source_count": 1,
+    "sort_order": 80,
+    "amount_text": null,
+    "recovered_amount_text": null,
+    "reimbursement_status": "announced",
+    "restart_status": "paused",
+    "affected_chains": [
+      "bitcoin",
+      "ethereum"
+    ],
+    "affected_assets": [
+      "btc",
+      "eth",
+      "usdc",
+      "usdt"
+    ],
+    "notes": "The notes don't prove native deposits, withdrawals or swaps resumed. December 18 secondary reporting said deposits and withdrawals were live, but that post couldn't be read directly, so restart status stays paused.",
+    "duplicate_of": null,
+    "merged_into": null
   }
 ]
