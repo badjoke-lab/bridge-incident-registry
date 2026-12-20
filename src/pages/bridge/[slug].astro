@@ -9,6 +9,7 @@ import UpdateStatusChip from "../../components/UpdateStatusChip.astro";
 import { getBridgeLevelEvents, getEvidenceForBridge, getIncidentsForBridge, registryData } from "../../lib/data";
 import { formatDateWithPrecision, formatLabel, joinLabels } from "../../lib/format";
 import { getAssetLabels, getChainLabels } from "../../lib/reference";
+import type { BridgeEntity } from "../../lib/types";
 import publicNotices from "../../../data/public-notices.json";
 import "../../styles/detail.css";
 
@@ -44,6 +45,52 @@ const lineage = [
   { label: "Successor", target: registryData.bridges.find((item) => item.id === bridge.successor_id) },
   { label: "Replacement bridge", target: bridge.replacement_bridge_id && bridge.replacement_bridge_id !== bridge.successor_id ? registryData.bridges.find((item) => item.id === bridge.replacement_bridge_id) : undefined }
 ].filter((entry) => entry.target);
+
+// Related bridges from recorded fields only. A bridge with no incident case
+// used to link to no other record at all, so the nearest bridges with the
+// same recorded type come first, in launch order with undated records
+// following in name order, and the bridges adjacent in recorded launch
+// order across the registry are added where a launch date exists.
+// Neighbours keep the links spread instead of sending every record to the
+// same few, as with incident cases. A type held by one bridge matches
+// nothing, which is currently why Multichain has no related section.
+const incidentCountByBridge = new Map<string, number>();
+for (const item of registryData.incidents) {
+  incidentCountByBridge.set(item.bridge_id, (incidentCountByBridge.get(item.bridge_id) ?? 0) + 1);
+}
+const byRecordedLaunch = (a: BridgeEntity, b: BridgeEntity) => {
+  if (a.launch_date && b.launch_date) return a.launch_date.localeCompare(b.launch_date) || a.slug.localeCompare(b.slug);
+  if (a.launch_date) return -1;
+  if (b.launch_date) return 1;
+  return a.slug.localeCompare(b.slug);
+};
+const sameTypeBridges = registryData.bridges.filter((item) => item.type === bridge.type).sort(byRecordedLaunch);
+const typeIndex = sameTypeBridges.findIndex((item) => item.id === bridge.id);
+let typeBefore = sameTypeBridges.slice(Math.max(0, typeIndex - 2), typeIndex);
+const typeAfter = sameTypeBridges.slice(typeIndex + 1, typeIndex + 1 + (4 - typeBefore.length));
+if (typeBefore.length + typeAfter.length < 4) {
+  typeBefore = sameTypeBridges.slice(Math.max(0, typeIndex - (4 - typeAfter.length)), typeIndex);
+}
+const datedBridges = registryData.bridges.filter((item) => item.launch_date).sort(byRecordedLaunch);
+const launchIndex = bridge.launch_date ? datedBridges.findIndex((item) => item.id === bridge.id) : -1;
+const launchNeighbours = launchIndex >= 0
+  ? [datedBridges[launchIndex - 1], datedBridges[launchIndex + 1]].filter((item): item is BridgeEntity => Boolean(item))
+  : [];
+const relatedBridges: { item: BridgeEntity; reasons: string[] }[] = [];
+for (const [items, reason] of [
+  [[...typeBefore, ...typeAfter], "Same recorded type"],
+  [launchNeighbours, "Adjacent in recorded launch order"]
+] as [BridgeEntity[], string][]) {
+  for (const item of items) {
+    const existing = relatedBridges.find((entry) => entry.item.id === item.id);
+    if (existing) existing.reasons.push(reason);
+    else relatedBridges.push({ item, reasons: [reason] });
+  }
+}
+const incidentCaseLabel = (item: BridgeEntity) => {
+  const count = incidentCountByBridge.get(item.id) ?? 0;
+  return count === 0 ? "No recorded incident case" : count === 1 ? "1 recorded incident case" : `${count} recorded incident cases`;
+};
 const totalReportedLoss = incidents.reduce((sum, incident) => sum + (incident.reported_loss_usd ?? 0), 0);
 const site = Astro.site ?? new URL("https://bridge-incident-registry.pages.dev");
 const bridgeJsonLd = {
@@ -132,10 +179,10 @@ const facts = [
     })}</ul>
   </section>}
 
-  <section class="detail-two-column" aria-label="Bridge related records">
+  <section class="detail-two-column" aria-label="Bridge incidents and evidence">
     <div class="detail-panel">
       <h2>Incident cases</h2>
-      {incidents.length > 0 ? <ul class="detail-list">{incidents.map((incident) => <li class="detail-card"><p class="detail-card-title"><a href={`/incident/${incident.slug}/`}>{incident.title}</a><span>{formatDateWithPrecision(incident.incident_date, incident.incident_date_precision)}</span></p><p class="detail-muted">{incident.summary}</p><div class="detail-meta-line"><span>{formatLabel(incident.incident_type)}</span><span>{incident.reported_loss_usd_display ?? incident.reported_loss_text ?? "Unknown loss"}</span><span>{incident.is_unresolved ? "Unresolved" : "Final outcome known"}</span></div></li>)}</ul> : <EmptyState title="No linked incident cases." message="Incident records will appear here after canonical JSON data is merged." />}
+      {incidents.length > 0 ? <ul class="detail-list">{incidents.map((incident) => <li class="detail-card"><p class="detail-card-title"><a href={`/incident/${incident.slug}/`}>{incident.title}</a><span>{formatDateWithPrecision(incident.incident_date, incident.incident_date_precision)}</span></p><p class="detail-muted">{incident.summary}</p><div class="detail-meta-line"><span>{formatLabel(incident.incident_type)}</span><span>{incident.reported_loss_usd_display ?? incident.reported_loss_text ?? "Unknown loss"}</span><span>{incident.is_unresolved ? "Unresolved" : "Final outcome known"}</span></div></li>)}</ul> : <EmptyState title="No incident case is recorded for this bridge." message="That records this registry's coverage, not a finding that the bridge has never had an incident, and it is not a safety assessment. The records linked on this page state what this registry does hold for it." />}
     </div>
     <div class="detail-panel">
       <h2>Evidence records</h2>
@@ -147,6 +194,17 @@ const facts = [
     <h2>Predecessor and successor bridges</h2>
     <p class="detail-muted">Each historical bridge keeps its own record, so a replacement links records together instead of merging them. These are the lineage links recorded for {bridge.canonical_name}.</p>
     <ul class="detail-list">{lineage.map((entry) => <li class="detail-card"><p class="detail-card-title"><a href={`/bridge/${entry.target!.slug}/`}>{entry.target!.canonical_name}</a><span>{entry.label}</span></p><p class="detail-muted">{entry.target!.summary}</p><div class="detail-meta-line"><span>{formatLabel(entry.target!.status)}</span><span>{formatLabel(entry.target!.type)}</span></div></li>)}</ul>
+  </section>}
+
+  {relatedBridges.length > 0 && <section class="detail-panel">
+    <h2>Related bridge records</h2>
+    <p class="detail-muted">{typeBefore.length + typeAfter.length > 0
+      ? `These links come only from fields recorded in this registry: the nearest bridges with the same recorded type, ${formatLabel(bridge.type).toLowerCase()}, in launch order, plus the bridges adjacent in recorded launch order across the whole registry where this bridge has a launch date.`
+      : `No other bridge in this registry carries the recorded type ${formatLabel(bridge.type).toLowerCase()}, so these links are the bridges adjacent in recorded launch order across the whole registry.`} Records without a recorded launch date follow the dated ones in name order, and launch dates keep their recorded precision. A shared type or launch period does not mean the same operator, code, validator set, or security model, and it does not imply a shared incident history. Each record states its own evidence.</p>
+    <ul class="detail-list">{relatedBridges.map(({ item, reasons }) => {
+      const knownChains = getChainLabels((item.primary_chains ?? []).filter((chain) => chain !== "unknown"));
+      return <li class="detail-card"><p class="detail-card-title"><a href={`/bridge/${item.slug}/`}>{item.canonical_name}</a><span>{item.launch_date ? formatDateWithPrecision(item.launch_date, item.launch_date_precision) : "Launch date not recorded"}</span></p><div class="detail-meta-line"><span>{formatLabel(item.type)}</span><span>{formatLabel(item.status)}</span><span>{incidentCaseLabel(item)}</span>{knownChains.length > 0 && <span>{joinLabels(knownChains)}</span>}</div><p class="detail-muted">{reasons.join(" · ")}</p></li>;
+    })}</ul>
   </section>}
 
   {bridge.official_url && <Callout title="Official URL status">Official URL recorded as {bridge.official_url_status ?? "unknown"}: <a href={bridge.official_url}>{bridge.official_url}</a></Callout>}
