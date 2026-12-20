@@ -14547,7 +14547,7 @@
     "supports_reopen": true,
     "supports_shutdown": false,
     "supports_migration": false,
-    "notes": "First-party post: swapping resumed in the app through SwapKit as a temporary replacement, the protocol stays paused, launch limits, and swap fees directed to the proposed recovery fund."
+    "notes": "First-party post: temporary SwapKit routing, protocol still paused, launch limits and fees to the recovery fund."
   },
   {
     "id": "bir_src_000476",
@@ -14578,7 +14578,7 @@
     "supports_reopen": true,
     "supports_shutdown": false,
     "supports_migration": false,
-    "notes": "First-party recovery terms: about $12.3 million of user losses, about $8.5 million of fund claims, payout order, the 60% target that is not a guarantee, January claims site with a two-month joining window, closed loans settled at exploit-time prices, and stolen Bitcoin still at the attacker's addresses. The recovery page was also read on 2026-12-20 and still said claims are not open yet."
+    "notes": "First-party recovery terms, claim groups, payout order, January claims and closed loans. The recovery page still said claims weren't open on December 20."
   },
   {
     "id": "bir_src_000477",
@@ -14609,6 +14609,6 @@
     "supports_reopen": true,
     "supports_shutdown": false,
     "supports_migration": false,
-    "notes": "First-party release notes for 2.3.11: validator and operator lockdown, incident recovery accounting that closes orders, strategies, loans and lending and boost positions and records recovery balances, and libzmq backports. The notes do not by themselves confirm that native deposits, withdrawals or swaps resumed."
+    "notes": "First-party 2.3.11 notes: validator lockdown, incident accounting and libzmq backports. They don't confirm native services resumed."
   }
 ]

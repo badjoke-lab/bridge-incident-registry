@@ -9607,7 +9607,7 @@
     "event_date": "2026-12-10",
     "event_date_precision": "day",
     "title": "Swap app resumes through SwapKit while the protocol stays paused",
-    "description": "Chainflip resumed swapping on swap.chainflip.io on December 10, 2026 through SwapKit, which routes each swap across other providers. It described this as a temporary replacement until its own services can be restored, and stated that the protocol itself stays paused while hardening, reopening to liquidity providers and a recovery proposal continue. Launch limits included a $10,000 cap per swap and no FLIP trading. The app's affiliate fee and SwapKit's own fee on those routes are both directed to the proposed user recovery fund.",
+    "description": "Swapping resumed on swap.chainflip.io on December 10, 2026 through SwapKit, which routes swaps across other providers. Chainflip called it a temporary replacement until its own services return and said the protocol stays paused. A $10,000 per-swap cap applied at launch, and swap fees go to the proposed recovery fund.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
@@ -9629,7 +9629,7 @@
       "usdc",
       "usdt"
     ],
-    "notes": "SwapKit routing is not a restart of Chainflip's own vaults, so restart status stays paused.",
+    "notes": "Third-party routing isn't a restart of Chainflip's vaults.",
     "duplicate_of": null,
     "merged_into": null
   },
@@ -9641,7 +9641,7 @@
     "event_date": "2026-12-15",
     "event_date_precision": "day",
     "title": "Recovery Fund terms published, with a balance checker and January claims",
-    "description": "On December 15, 2026, Chainflip published Recovery Fund terms and opened a balance checker. With accounting complete, it put user losses at about $12.3 million at exploit-time prices. The fund opens with about $8.5 million of claims — roughly $1.0 million from 70 in-flight swaps and deposits, and about $7.5 million across 447 accounts — while about $3.7 million of active liquidity-provider losses sit in a separate recapitalisation programme. Chainflip Labs contributes 12.5 million FLIP vesting from the end of May 2027 alongside staking rewards and swap fees. Swappers are paid first; the fund aims to repay them in full and at least 60% of other claims, a target rather than a guarantee, with no completion date. Claims are due in January 2027, with two months to join. Every open loan was closed at prices from 06:41 UTC on November 21.",
+    "description": "On December 15, 2026, Chainflip published Recovery Fund terms and a balance checker. User losses come to about $12.3 million; the fund opens with about $8.5 million of claims, while about $3.7 million of active liquidity-provider losses sit in a separate programme. Chainflip Labs contributes 12.5 million FLIP vesting from May 2027. Swappers are paid first, at least 60% for other claims is a target rather than a guarantee, and there's no completion date. Claims are due in January 2027, with two months to join; every open loan was closed at exploit-time prices.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
@@ -9663,7 +9663,7 @@
       "usdc",
       "usdt"
     ],
-    "notes": "Claims were not open on December 20, 2026, and the stolen Bitcoin was still at the attacker's addresses. The $12.3 million is user-loss accounting; this record keeps the original about $12.6 million valuation of the assets taken.",
+    "notes": "Claims weren't open on December 20, and the stolen Bitcoin was still at the attacker's addresses.",
     "duplicate_of": null,
     "merged_into": null
   },
@@ -9675,7 +9675,7 @@
     "event_date": "2026-12-16",
     "event_date_precision": "day",
     "title": "Engine 2.3.11 locks down validators and writes incident accounting on chain",
-    "description": "Engine 2.3.11, published December 16, 2026, requires every validator to be managed by an operator, lets only governance register operators, and removes non-whitelisted operators with their validators and delegations. Its incident accounting closes every pool order, trading strategy, loan, and lending and boost position, records each account's affected-asset balance as a recovery balance, and records the affected vault balances in RecoveryFund. It also backports upstream libzmq fixes.",
+    "description": "Engine 2.3.11, published December 16, 2026, requires every validator to sit under a governance-registered operator and removes non-whitelisted operators. Its incident accounting closes pool orders, strategies, loans and lending and boost positions, and records recovery balances on chain.",
     "confidence": "high",
     "record_maturity": "reviewed",
     "update_status": "current",
@@ -9697,7 +9697,7 @@
       "usdc",
       "usdt"
     ],
-    "notes": "The notes establish what the upgrade contains, not that it took effect or that native deposits, withdrawals or swaps resumed. Secondary reporting on December 18 quoted an official update saying deposits and withdrawals were live; that post could not be read directly, so restart status stays paused here.",
+    "notes": "The notes don't prove native deposits, withdrawals or swaps resumed. December 18 secondary reporting said deposits and withdrawals were live, but that post couldn't be read directly, so restart status stays paused.",
     "duplicate_of": null,
     "merged_into": null
   }
