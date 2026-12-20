@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { registryData } from "../../lib/data";
+import { formatDateWithPrecision } from "../../lib/format";
 import "../../styles/registry.css";
 
 const { bridges, incidents, events, evidence } = registryData;
@@ -77,6 +78,23 @@ const incidentPrimaryIds = new Set(evidence.filter((source) => source.incident_i
 const incidentsWithoutPrimary = incidents.filter((incident) => !incidentPrimaryIds.has(incident.id)).length;
 const incidentsWithUnknowns = incidents.filter((incident) => (incident.known_unknowns?.length ?? 0) > 0).length;
 const incidentsWithConflicts = incidents.filter((incident) => (incident.conflicting_claims?.length ?? 0) > 0).length;
+
+// Bridge records that no incident breakdown above can describe. Listing them
+// here keeps the coverage boundary visible instead of leaving these records
+// reachable only from the full bridge table.
+const bridgeIdsWithIncident = new Set(incidents.map((incident) => incident.bridge_id));
+const bridgesWithoutIncident = bridges
+  .filter((bridge) => !bridgeIdsWithIncident.has(bridge.id))
+  .sort((a, b) => {
+    if (a.type !== b.type) return a.type.localeCompare(b.type);
+    if (a.launch_date && b.launch_date) return a.launch_date.localeCompare(b.launch_date) || a.slug.localeCompare(b.slug);
+    if (a.launch_date) return -1;
+    if (b.launch_date) return 1;
+    return a.slug.localeCompare(b.slug);
+  });
+const withoutIncidentStatuses = countBy(bridgesWithoutIncident, (bridge) => bridge.status)
+  .map(([status, count]) => `${count} ${humanize(status).toLowerCase()}`)
+  .join(", ");
 
 type Breakdown = { title: string; rows: [string, number][]; note: string };
 const table = (title: string, rows: [string, number][], note: string): Breakdown => ({ title, rows, note });
@@ -174,6 +192,18 @@ const breakdowns: Breakdown[] = [
     </div>
     <p class="muted">Latest canonical verification date: {latestVerifiedAt ?? "Unknown"}. Definitions and evidence rules are documented in <a href="/methodology/">Methodology</a>.</p>
   </section>
+
+  {bridgesWithoutIncident.length > 0 && <section aria-labelledby="without-incident-heading">
+    <h2 id="without-incident-heading">Bridge records without a recorded incident case</h2>
+    <p id="stats-without-incident-result-count">{bridgesWithoutIncident.length} of {bridges.length} bridge records have no incident case in this registry, so none of the incident breakdowns above describes them. That absence records this registry's coverage: it is not a finding that a bridge has never had an incident, and it is not a safety assessment or a ranking. By recorded status they are {withoutIncidentStatuses}. Each one still carries its own lifecycle record and evidence, and the table links every one of them by its recorded type, in recorded launch order.</p>
+    <div class="registry-table-wrap">
+      <table class="registry-table" aria-describedby="stats-without-incident-result-count">
+        <caption class="sr-only">Bridge records with no recorded incident case</caption>
+        <thead><tr><th scope="col">Bridge</th><th scope="col">Recorded type</th><th scope="col">Status</th><th scope="col">Recorded launch</th></tr></thead>
+        <tbody>{bridgesWithoutIncident.map((bridge) => <tr><th scope="row"><a href={`/bridge/${bridge.slug}/`}>{bridge.canonical_name}</a></th><td data-label="Recorded type">{humanize(bridge.type)}</td><td data-label="Status">{humanize(bridge.status)}</td><td data-label="Recorded launch">{bridge.launch_date ? formatDateWithPrecision(bridge.launch_date, bridge.launch_date_precision) : "Not recorded"}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>}
 
   <section class="detail-panel" aria-labelledby="incident-statistics-heading">
     <div class="kicker">Deeper breakdown</div>
