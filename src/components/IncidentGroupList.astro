@@ -1,0 +1,31 @@
+---
+import { formatDateWithPrecision } from "../lib/format";
+import type { IncidentCase } from "../lib/types";
+
+// The records behind one aggregate figure, rendered in the static HTML.
+// A <details> element keeps a long list from burying the table above it while
+// leaving every record link in the generated page, so the path from a count
+// to its records does not depend on a script running.
+interface IncidentGroup {
+  id: string;
+  label: string;
+  incidents: IncidentCase[];
+  filterHref?: string;
+}
+
+interface Props {
+  groups: IncidentGroup[];
+}
+
+const { groups } = Astro.props;
+const incidentWord = (count: number) => (count === 1 ? "incident" : "incidents");
+---
+{groups.filter((group) => group.incidents.length > 0).map((group) => (
+  <details id={group.id}>
+    <summary>{group.label} — {group.incidents.length} {incidentWord(group.incidents.length)}</summary>
+    {group.filterHref && <p class="muted"><a href={group.filterHref}>Open this set in the incident registry</a>, where the same records carry their loss, recovery, and outcome columns.</p>}
+    <ul>
+      {group.incidents.map((incident) => <li><a href={`/incident/${incident.slug}/`}>{incident.title}</a> <span class="muted">{formatDateWithPrecision(incident.incident_date, incident.incident_date_precision)}</span></li>)}
+    </ul>
+  </details>
+))}

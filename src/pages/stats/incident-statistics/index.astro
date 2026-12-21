@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import IncidentGroupList from "../../../components/IncidentGroupList.astro";
 import { registryData } from "../../../lib/data";
+import { attackVectorCategories, currentOutcomes, incidentTypes, recoveryStatuses, reimbursementStatuses, restartStatuses } from "../../../lib/enums";
+import { byIncidentDate, groupIncidents, incidentFilterHref } from "../../../lib/stat-groups";
+import type { IncidentCase } from "../../../lib/types";
 import "../../../styles/registry.css";
 
 const { bridges, incidents, events, evidence } = registryData;
@@ -9,14 +13,6 @@ const latestVerifiedAt = [...bridges, ...incidents].map((record) => record.last_
 const humanize = (value: string | null | undefined) => value
   ? value.replaceAll("_", " ").replaceAll("-", " ").replace(/\b\w/g, (character) => character.toUpperCase())
   : "Unknown";
-function countBy<T>(values: T[], key: (value: T) => string | null | undefined): [string, number][] {
-  const counts = new Map<string, number>();
-  for (const value of values) {
-    const label = key(value) || "unknown";
-    counts.set(label, (counts.get(label) ?? 0) + 1);
-  }
-  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-}
 const pct = (part: number, total: number) => total ? `${((part / total) * 100).toFixed(1)}%` : "0.0%";
 const money = (value: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
 
@@ -35,41 +31,70 @@ const medianLoss = sortedLosses.length
   : 0;
 const largestIncidents = [...numericLossIncidents].sort((a, b) => (b.reported_loss_usd ?? 0) - (a.reported_loss_usd ?? 0)).slice(0, 10);
 
-type YearRow = { year: string; count: number; numericCount: number; loss: number };
+type YearRow = { year: string; count: number; numericCount: number; loss: number; incidents: IncidentCase[] };
 const yearMap = new Map<string, YearRow>();
 for (const incident of incidents) {
   const year = incident.incident_date.slice(0, 4);
-  const row = yearMap.get(year) ?? { year, count: 0, numericCount: 0, loss: 0 };
+  const row = yearMap.get(year) ?? { year, count: 0, numericCount: 0, loss: 0, incidents: [] };
   row.count += 1;
+  row.incidents.push(incident);
   if (typeof incident.reported_loss_usd === "number" && Number.isFinite(incident.reported_loss_usd)) {
     row.numericCount += 1;
     row.loss += incident.reported_loss_usd;
   }
   yearMap.set(year, row);
 }
-const yearRows = [...yearMap.values()].sort((a, b) => a.year.localeCompare(b.year));
-
-const attackBreakdown = countBy(incidents, (incident) => incident.attack_vector_category);
-const typeBreakdown = countBy(incidents, (incident) => incident.incident_type);
-const recoveryBreakdown = countBy(incidents, (incident) => incident.recovery_status);
-const reimbursementBreakdown = countBy(incidents, (incident) => incident.reimbursement_status);
-const restartBreakdown = countBy(incidents, (incident) => incident.restart_status);
-const outcomeBreakdown = countBy(incidents, (incident) => incident.current_outcome);
+const yearRows = [...yearMap.values()]
+  .map((row) => ({ ...row, incidents: [...row.incidents].sort(byIncidentDate) }))
+  .sort((a, b) => a.year.localeCompare(b.year));
+const incidentsWithoutNumericLoss = incidents
+  .filter((incident) => !(typeof incident.reported_loss_usd === "number" && Number.isFinite(incident.reported_loss_usd)))
+  .sort(byIncidentDate);
 
 const incidentIdsWithEvents = new Set(events.map((event) => event.incident_id).filter(Boolean));
 const incidentsWithEvents = incidents.filter((incident) => incidentIdsWithEvents.has(incident.id)).length;
 
-type Breakdown = { title: string; rows: [string, number][]; note: string };
-const table = (title: string, rows: [string, number][], note: string): Breakdown => ({ title, rows, note });
+// Each breakdown keeps the incidents behind every row, grouped once, so the
+// count in the table and the list under it are the same records by
+// construction. `listUnknown` is false only for the attack category: records
+// with no category recorded do not share a category with each other, so they
+// are counted but never presented as a group. They still appear in the year
+// lists above.
+type BreakdownRow = { value: string; label: string; incidents: IncidentCase[]; filterHref?: string };
+type Breakdown = { title: string; anchor: string; note: string; rows: BreakdownRow[]; listUnknown: boolean };
+const breakdown = (
+  title: string,
+  anchor: string,
+  note: string,
+  key: (incident: IncidentCase) => string | null | undefined,
+  filterParameter: string,
+  offeredValues: readonly string[],
+  listUnknown = true
+): Breakdown => ({
+  title,
+  anchor,
+  note,
+  listUnknown,
+  rows: groupIncidents(incidents, key).map((group) => ({
+    value: group.value,
+    label: humanize(group.value),
+    incidents: group.incidents,
+    filterHref: incidentFilterHref(filterParameter, group.value, offeredValues)
+  }))
+});
+const listedRows = (group: Breakdown) =>
+  group.rows.filter((row) => group.listUnknown || row.value !== "unknown");
+const unknownCount = (group: Breakdown) =>
+  group.rows.find((row) => row.value === "unknown")?.incidents.length ?? 0;
 const causeBreakdowns: Breakdown[] = [
-  table("Attack vector category", attackBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical attack_vector_category: the failure or compromise route assigned to the incident during evidence review. Unknown means no category is recorded in the canonical record."),
-  table("Incident type", typeBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical incident_type: the kind of incident case, as classified in the canonical record.")
+  breakdown("Attack vector category", "attack", "Canonical attack_vector_category: the failure or compromise route assigned to the incident during evidence review. Unknown means no category is recorded in the canonical record.", (incident) => incident.attack_vector_category, "attack", attackVectorCategories, false),
+  breakdown("Incident type", "type", "Canonical incident_type: the kind of incident case, as classified in the canonical record.", (incident) => incident.incident_type, "type", incidentTypes)
 ];
 const aftermathBreakdowns: Breakdown[] = [
-  table("Recovery status", recoveryBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical recovery_status: how much of the lost value the record shows as recovered."),
-  table("Reimbursement status", reimbursementBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical reimbursement_status: the state of user reimbursement recorded for the incident."),
-  table("Restart status", restartBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical restart_status: whether and how bridge operation resumed after the incident."),
-  table("Current outcome", outcomeBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical current_outcome: the bridge's recorded state after the incident, at the latest review.")
+  breakdown("Recovery status", "recovery", "Canonical recovery_status: how much of the lost value the record shows as recovered.", (incident) => incident.recovery_status, "recovery", recoveryStatuses),
+  breakdown("Reimbursement status", "reimbursement", "Canonical reimbursement_status: the state of user reimbursement recorded for the incident.", (incident) => incident.reimbursement_status, "reimbursement", reimbursementStatuses),
+  breakdown("Restart status", "restart", "Canonical restart_status: whether and how bridge operation resumed after the incident.", (incident) => incident.restart_status, "restart", restartStatuses),
+  breakdown("Current outcome", "outcome", "Canonical current_outcome: the bridge's recorded state after the incident, at the latest review.", (incident) => incident.current_outcome, "outcome", currentOutcomes)
 ];
 ---
 <BaseLayout
@@ -98,10 +123,12 @@ const aftermathBreakdowns: Breakdown[] = [
       <table class="registry-table" aria-describedby="year-result-count">
         <caption class="sr-only">Incident count and recorded loss by year</caption>
         <thead><tr><th scope="col">Year</th><th scope="col">Incidents</th><th scope="col">Share</th><th scope="col">Recorded loss (incidents with a numeric value)</th></tr></thead>
-        <tbody>{yearRows.map((row) => <tr><th scope="row">{row.year}</th><td>{row.count}</td><td>{pct(row.count, incidents.length)}</td><td>{row.numericCount ? `${money(row.loss)} (${row.numericCount} of ${row.count})` : "No numeric value recorded"}</td></tr>)}</tbody>
+        <tbody>{yearRows.map((row) => <tr><th scope="row"><a href={`#year-${row.year}`}>{row.year}</a></th><td>{row.count}</td><td>{pct(row.count, incidents.length)}</td><td>{row.numericCount ? `${money(row.loss)} (${row.numericCount} of ${row.count})` : "No numeric value recorded"}</td></tr>)}</tbody>
       </table>
     </div>
     <p class="muted">A year with more recorded incidents is not necessarily a year with more real-world incidents: it also reflects which incidents this registry has reviewed and recorded so far.</p>
+    <p>Every incident behind those counts is listed below, year by year in recorded incident order. The lists add up to the {incidents.length} canonical incidents in the table, and each record links to its own case page with its timeline and evidence.</p>
+    <IncidentGroupList groups={yearRows.map((row) => ({ id: `year-${row.year}`, label: row.year, incidents: row.incidents, filterHref: `/incidents/?date_from=${row.year}-01-01&date_to=${row.year}-12-31` }))} />
   </section>
 
   <section aria-labelledby="loss-heading">
@@ -121,10 +148,13 @@ const aftermathBreakdowns: Breakdown[] = [
         <tbody>{largestIncidents.map((incident) => <tr><th scope="row"><a href={`/incident/${incident.slug}/`}>{incident.title}</a></th><td>{incident.incident_date}</td><td>{money(incident.reported_loss_usd ?? 0)}</td><td>{humanize(incident.amount_confidence)}</td></tr>)}</tbody>
       </table>
     </div>
+    <p>The {missingLossCount} incidents that contribute nothing to the total are listed here rather than left as a gap in a sentence. Most still describe an amount in text on their own page; what they lack is a numeric value this registry was willing to record.</p>
+    <IncidentGroupList groups={[{ id: "loss-not-recorded", label: "No numeric loss value recorded", incidents: incidentsWithoutNumericLoss }]} />
   </section>
 
   <section aria-labelledby="cause-heading">
     <h2 id="cause-heading">Causes and classifications</h2>
+    <p>Each value in these tables links to the records counted under it, listed directly below the table in recorded incident order. Sharing a recorded category is all those records are claimed to share: it does not mean the same attacker, the same code, or the same underlying cause, and a category assigned during evidence review can be revised when better evidence arrives.</p>
     <div class="detail-two-column">
       {causeBreakdowns.map((group, index) => {
         const descriptionId = `cause-breakdown-${index + 1}-result-count`;
@@ -136,9 +166,11 @@ const aftermathBreakdowns: Breakdown[] = [
               <table class="registry-table" aria-describedby={descriptionId}>
                 <caption class="sr-only">{group.title} incident distribution</caption>
                 <thead><tr><th scope="col">Value</th><th scope="col">Incidents</th><th scope="col">Share</th></tr></thead>
-                <tbody>{group.rows.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td><td>{pct(value, incidents.length)}</td></tr>)}</tbody>
+                <tbody>{group.rows.map((row) => <tr><th scope="row">{group.listUnknown || row.value !== "unknown" ? <a href={`#${group.anchor}-${row.value}`}>{row.label}</a> : row.label}</th><td>{row.incidents.length}</td><td>{pct(row.incidents.length, incidents.length)}</td></tr>)}</tbody>
               </table>
             </div>
+            {!group.listUnknown && unknownCount(group) > 0 && <p class="muted">{unknownCount(group)} of {incidents.length} incidents have no category recorded. They are counted in the table but not listed as a group here, because a missing category is not a category they share; each one is in its year list above.</p>}
+            <IncidentGroupList groups={listedRows(group).map((row) => ({ id: `${group.anchor}-${row.value}`, label: row.label, incidents: row.incidents, filterHref: row.filterHref }))} />
           </article>
         );
       })}
@@ -147,6 +179,7 @@ const aftermathBreakdowns: Breakdown[] = [
 
   <section aria-labelledby="aftermath-heading">
     <h2 id="aftermath-heading">Aftermath tracking</h2>
+    <p>As above, every value links to its own records below the table. An "Unknown" list here is a list of records whose outcome this registry could not establish, not a shared outcome, and reading it as one would be a mistake the table alone invites.</p>
     <p>Recovery, reimbursement, restart, and current outcome are tracked per incident in the canonical record and narrated in the registry's {events.length} timeline events; {incidentsWithEvents} of {incidents.length} incidents have at least one linked timeline event. Unknown means the canonical record does not state the outcome — it does not mean nothing happened.</p>
     <div class="detail-two-column">
       {aftermathBreakdowns.map((group, index) => {
@@ -159,9 +192,11 @@ const aftermathBreakdowns: Breakdown[] = [
               <table class="registry-table" aria-describedby={descriptionId}>
                 <caption class="sr-only">{group.title} incident distribution</caption>
                 <thead><tr><th scope="col">Value</th><th scope="col">Incidents</th><th scope="col">Share</th></tr></thead>
-                <tbody>{group.rows.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td><td>{pct(value, incidents.length)}</td></tr>)}</tbody>
+                <tbody>{group.rows.map((row) => <tr><th scope="row">{group.listUnknown || row.value !== "unknown" ? <a href={`#${group.anchor}-${row.value}`}>{row.label}</a> : row.label}</th><td>{row.incidents.length}</td><td>{pct(row.incidents.length, incidents.length)}</td></tr>)}</tbody>
               </table>
             </div>
+            {!group.listUnknown && unknownCount(group) > 0 && <p class="muted">{unknownCount(group)} of {incidents.length} incidents have no category recorded. They are counted in the table but not listed as a group here, because a missing category is not a category they share; each one is in its year list above.</p>}
+            <IncidentGroupList groups={listedRows(group).map((row) => ({ id: `${group.anchor}-${row.value}`, label: row.label, incidents: row.incidents, filterHref: row.filterHref }))} />
           </article>
         );
       })}

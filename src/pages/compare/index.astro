@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { registryData } from "../../lib/data";
+import { formatDateWithPrecision, formatLabel } from "../../lib/format";
+import { byIncidentDate, groupIncidents } from "../../lib/stat-groups";
 import compareScript from "../../scripts/compare.js?raw";
 import "../../styles/registry.css";
 
@@ -11,6 +13,70 @@ const latestVerifiedAt = [...registryData.bridges, ...registryData.incidents]
   .filter(Boolean)
   .sort()
   .at(-1);
+
+// Starting points, not another index. The bridge and incident tables already
+// list every record, and the statistics pages now list the records behind
+// every count, so what this page was missing is a way in for a reader who
+// does not already know which two records to pick. Each pair below is derived
+// from the canonical records by a stated rule and links into this page's own
+// comparison, which reads kind/left/right from the URL. Nothing here ranks a
+// bridge or scores its safety.
+const bridgeById = new Map(registryData.bridges.map((bridge) => [bridge.id, bridge]));
+const compareHref = (kind: string, left: string, right: string) =>
+  `/compare/?kind=${kind}&left=${encodeURIComponent(left)}&right=${encodeURIComponent(right)}`;
+
+// Every bridge with more than one recorded incident: its earliest case
+// against its latest, which is where recovery and restart practice actually
+// changed between two events on the same system.
+const incidentsByBridge = new Map<string, typeof incidents>();
+for (const incident of registryData.incidents) {
+  const group = incidentsByBridge.get(incident.bridge_id) ?? [];
+  group.push(incident);
+  incidentsByBridge.set(incident.bridge_id, group);
+}
+const sameBridgePairs = [...incidentsByBridge.entries()]
+  .filter(([, grouped]) => grouped.length > 1)
+  .map(([bridgeId, grouped]) => {
+    const ordered = [...grouped].sort(byIncidentDate);
+    return { bridge: bridgeById.get(bridgeId), count: ordered.length, left: ordered[0], right: ordered[ordered.length - 1] };
+  })
+  .filter((pair) => pair.bridge)
+  .sort((a, b) => a.bridge!.canonical_name.localeCompare(b.bridge!.canonical_name));
+
+// The two most recent cases on different bridges in each attack category
+// that holds at least four incidents. Unknown is excluded: records with no
+// category recorded do not share one.
+const categoryPairs = groupIncidents(registryData.incidents, (incident) => incident.attack_vector_category)
+  .filter((group) => group.value !== "unknown" && group.incidents.length >= 4)
+  .map((group) => {
+    const picked: typeof incidents = [];
+    for (const incident of [...group.incidents].reverse()) {
+      if (!picked.some((other) => other.bridge_id === incident.bridge_id)) picked.push(incident);
+      if (picked.length === 2) break;
+    }
+    return { value: group.value, count: group.incidents.length, left: picked[1], right: picked[0] };
+  })
+  .filter((pair) => pair.left && pair.right);
+
+// One pair per recorded bridge type where both sides exist: the bridge with
+// a recorded incident and the bridge without one whose recorded launches are
+// closest. Launch dates are compared by month because several records only
+// carry that much precision, and ties break on slug so the pair is stable.
+const launchMonth = (date: string) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7) || "1");
+const typePairs = [...new Set(registryData.bridges.map((bridge) => bridge.type))].sort().flatMap((type) => {
+  const dated = registryData.bridges.filter((bridge) => bridge.type === type && bridge.launch_date);
+  const withIncident = dated.filter((bridge) => incidentsByBridge.has(bridge.id));
+  const withoutIncident = dated.filter((bridge) => !incidentsByBridge.has(bridge.id));
+  if (!withIncident.length || !withoutIncident.length) return [];
+  const candidates = withIncident.flatMap((left) => withoutIncident.map((right) => ({
+    type,
+    left,
+    right,
+    distance: Math.abs(launchMonth(left.launch_date!) - launchMonth(right.launch_date!))
+  })));
+  candidates.sort((a, b) => a.distance - b.distance || a.left.slug.localeCompare(b.left.slug) || a.right.slug.localeCompare(b.right.slug));
+  return [candidates[0]];
+});
 ---
 <BaseLayout
   title="Compare - Bridge Incident Registry"
@@ -94,6 +160,29 @@ const latestVerifiedAt = [...registryData.bridges, ...registryData.incidents]
   </section>
 
   <div class="registry-zero-state" id="compare-error" hidden role="alert"></div>
+
+  <section aria-labelledby="starting-points-heading">
+    <h2 id="starting-points-heading">Starting points</h2>
+    <p>A blank pair of menus only helps a reader who already knows which two records to pick. The pairs below are worked out from the canonical records by the rule stated with each group, and each one opens in the comparison above. They are places to start reading, not findings: no pair here claims that two bridges are alike in operator, code, or security model, and none of it is a ranking.</p>
+
+    <h3>The same bridge, its earliest and latest recorded incident</h3>
+    <p>{sameBridgePairs.length} of {bridges.length} bridge records carry more than one incident case. Putting the first case beside the last is the most direct way to see whether recovery, reimbursement, and restart practice changed on one system between two events, which a single case page cannot show.</p>
+    <ul>
+      {sameBridgePairs.map((pair) => <li><a href={`/bridge/${pair.bridge!.slug}/`}>{pair.bridge!.canonical_name}</a> ({pair.count} recorded incidents): <a href={`/incident/${pair.left.slug}/`}>{pair.left.title}</a> {formatDateWithPrecision(pair.left.incident_date, pair.left.incident_date_precision)} and <a href={`/incident/${pair.right.slug}/`}>{pair.right.title}</a> {formatDateWithPrecision(pair.right.incident_date, pair.right.incident_date_precision)} — <a href={compareHref("incident", pair.left.slug, pair.right.slug)}>compare these two cases</a></li>)}
+    </ul>
+
+    <h3>Two recent cases in one recorded attack category</h3>
+    <p>For each attack category holding at least four incidents, the two most recent cases on different bridges. Sharing a category assigned during evidence review is all they are claimed to share; it does not mean the same attacker, the same code, or the same underlying cause, and the differences in aftermath are usually the interesting part. Records with no category recorded are not paired here, because a missing category is not a category they have in common. The full list behind each category is on the <a href="/stats/incident-statistics/#cause-heading">incident statistics page</a>.</p>
+    <ul>
+      {categoryPairs.map((pair) => <li><a href={`/stats/incident-statistics/#attack-${pair.value}`}>{formatLabel(pair.value)}</a> ({pair.count} incidents): <a href={`/incident/${pair.left.slug}/`}>{pair.left.title}</a> {formatDateWithPrecision(pair.left.incident_date, pair.left.incident_date_precision)} and <a href={`/incident/${pair.right.slug}/`}>{pair.right.title}</a> {formatDateWithPrecision(pair.right.incident_date, pair.right.incident_date_precision)} — <a href={compareHref("incident", pair.left.slug, pair.right.slug)}>compare these two cases</a></li>)}
+    </ul>
+
+    <h3>A bridge with a recorded incident beside one without</h3>
+    <p>One pair for each recorded bridge type where both sides exist and carry a launch date, choosing the two whose recorded launches fall closest together. Read the second side carefully: having no incident case here records this registry's coverage, not a finding that the bridge has never had an incident, and it is not a safety assessment. What the comparison does show is how much of a lifecycle record — status, dates, evidence — exists for a bridge that no incident breakdown can describe. Every such record is listed on <a href="/stats/#without-incident-heading">Stats</a>.</p>
+    <ul>
+      {typePairs.map((pair) => <li>{formatLabel(pair.type)}: <a href={`/bridge/${pair.left.slug}/`}>{pair.left.canonical_name}</a> (launched {formatDateWithPrecision(pair.left.launch_date, pair.left.launch_date_precision)}, {incidentsByBridge.get(pair.left.id)?.length} recorded incident{incidentsByBridge.get(pair.left.id)?.length === 1 ? "" : "s"}) and <a href={`/bridge/${pair.right.slug}/`}>{pair.right.canonical_name}</a> (launched {formatDateWithPrecision(pair.right.launch_date, pair.right.launch_date_precision)}, no incident case recorded) — <a href={compareHref("bridge", pair.left.slug, pair.right.slug)}>compare these two bridges</a></li>)}
+    </ul>
+  </section>
 
   <script is:inline set:html={compareScript}></script>
 </BaseLayout>
