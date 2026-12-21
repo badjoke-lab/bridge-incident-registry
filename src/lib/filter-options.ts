@@ -9,9 +9,12 @@ import {
 } from "./enums";
 import type { IncidentCase } from "./types";
 
-// The values a filter control must offer: the declared target vocabulary,
-// in its declared order, plus every other value the canonical records
-// actually carry, sorted after it.
+// The values a filter control must offer: every value the canonical records
+// actually carry, with the declared target vocabulary keeping its declared
+// order first and the rest sorted after it. Declared values that no record
+// uses are left out, since an option that can only ever return an empty
+// registry tells the reader nothing and the registry page is the largest
+// page on the site.
 //
 // The schema validator treats those extra values as migration values rather
 // than errors (scripts/validate-schema-enums.mjs), and the record pages and
@@ -31,7 +34,7 @@ function offeredValues(
     recorded.add(key(incident) ?? "unknown");
   }
   const extras = [...recorded].filter((value) => !declared.includes(value)).sort();
-  return [...declared, ...extras];
+  return [...declared.filter((value) => recorded.has(value)), ...extras];
 }
 
 export const incidentFilterOptions = {
