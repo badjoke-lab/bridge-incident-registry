@@ -53,7 +53,7 @@ The static registry application, four-record canonical model, validation pipelin
 
 Phase 2 record expansion is complete through Batch 7. Source-count remediation is complete with permanent exact-equality CI. A source-quality no-regression baseline is active. Event Tier 1 remediation, the Nerve source review boundary, Archive Capture Batches 1 through 18, and Deferred Archive Retries 01 and 02 are complete and production-verified. Deferred Retries 03–04 exhausted the fresh retry pool without new approvals. Event Primary Remediations 01 and 02 are production-verified. Remediation 02 added three reviewed event-scoped first-party evidence records without introducing new unique source URLs.
 
-Record expansion continued after that remediation sequence, so the corpus is larger than the counts those audits closed on; the baseline did not move with it. Canonical evidence is now 476. Event primary gaps remain 11 and event Tier 1 gaps remain six — the same six reviewed secondary records named in the final event Tier 1 review, so no event Tier 1 gap is unreviewed — and the sole incident-level primary/Tier 1 gap remains evidence-blocked rather than being filled by weaker sources. Primary evidence is 349 / 476, Tier 1 evidence is 378 / 476, and 161 evidence records include verified archive URLs. Unique archive-risk queues remain capped at 15 terminal and 16 risky-host URLs. `scripts/check-source-quality-baseline.mjs` recomputes all of these figures from the canonical datasets and fails CI if any of them regresses, so they are not hand-maintained claims.
+Record expansion continued after that remediation sequence, so the corpus is larger than the counts those audits closed on; the baseline did not move with it. Canonical evidence is now 479. Event primary gaps remain 11 and event Tier 1 gaps remain six — the same six reviewed secondary records named in the final event Tier 1 review, so no event Tier 1 gap is unreviewed — and the sole incident-level primary/Tier 1 gap remains evidence-blocked rather than being filled by weaker sources. Primary evidence is 352 / 479, Tier 1 evidence is 381 / 479, and 164 evidence records include verified archive URLs. Unique archive-risk queues remain capped at 15 terminal and 16 risky-host URLs. `scripts/check-source-quality-baseline.mjs` recomputes all of these figures from the canonical datasets and fails CI if any of them regresses, so they are not hand-maintained claims.
 
 Archive-risk metrics count normalized unique source URLs with exact-or-subdomain host matching. Duplicate evidence records sharing one source URL do not create duplicate preservation obligations. Current unresolved unarchived queues are 15 terminal unique URLs and 16 risky-host unique URLs.
 
@@ -61,7 +61,7 @@ Archive Batch 18 reviewed all nine remaining previously-unreviewed terminal/risk
 
 There is no untouched archive-review Batch 19. Deferred Retries 01–02 recovered three reviewed URLs; Retries 03–04 then exhausted all 12 not-recently-retried fresh URLs without another accepted mapping. The remaining reviewed-unarchived pool has already been explicitly retried under the current boundary and should not be immediately recycled.
 
-Production verification compares every transformed field in all four public datasets with the generated public contract. Counts and IDs alone cannot prove publication. The post-Verus read-only verifier of 2026-08-20 passed complete native field-level equality on its first attempt and also proved the derived Ledger Series adapter as it stood then; the adapter has since grown with the corpus and its published index now carries 155 records (85 bridges and 70 incidents). Cloudflare Pages preview deployment remains restricted to `none`.
+Production verification compares every transformed field in all four public datasets with the generated public contract. Counts and IDs alone cannot prove publication. The post-Verus read-only verifier of 2026-08-20 passed complete native field-level equality on its first attempt and also proved the derived Ledger Series adapter as it stood then; the adapter has since grown with the corpus and its published index now carries 156 records (85 bridges and 71 incidents). Cloudflare Pages preview deployment remains restricted to `none`.
 
 The public UI/support layer includes expanded incident and bridge discovery, filters, pagination, detail-page TOCs, Support, project navigation, representative desktop/mobile screenshot auditing, Compare, Stats, the shared BadJoke-Lab support-wallet presentation, and the machine-readable Ledger Series adapter.
 
@@ -69,9 +69,9 @@ Current canonical counts:
 
 ```text
 Bridges   85
-Incidents   70
-Events   295
-Evidence   476
+Incidents   71
+Events   298
+Evidence   479
 ```
 
 Current hard states:

@@ -5180,5 +5180,96 @@
     "merged_into": null,
     "split_from": null,
     "split_reason": null
+  },
+  {
+    "id": "bir_inc_000071",
+    "bridge_id": "bir_bridge_000071",
+    "slug": "metis-2026-unauthorized-minting-bridge-suspension",
+    "previous_slugs": [],
+    "redirect_from": [],
+    "title": "Metis 2026 unauthorized minting and bridge suspension",
+    "incident_date": "2026-12-15",
+    "incident_date_precision": "day",
+    "incident_type": "exploit",
+    "summary": "On December 15, 2026, Metis suspended its official bridge after detecting a chain reorganization on Andromeda, saying at the time that there was no indication of user asset loss. Its December 20 update reversed that assessment: six unauthorized transactions had minted 25,975 METIS on Andromeda that day, six other bridged assets were minted without authorization on December 16, and some of the METIS was transferred out. A December 20 upgrade cleared 13,920.86 METIS from eight associated addresses, but Metis estimates a remaining bridge reserve shortfall of about 12,025.04 METIS under a full-redemption scenario. Andromeda keeps producing blocks; the bridge remains suspended with no restoration timeline.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "source_count": 3,
+    "last_reviewed_at": "2026-12-21",
+    "last_verified_at": "2026-12-21",
+    "is_major_incident": true,
+    "reported_loss_usd_display": null,
+    "reported_loss_usd": null,
+    "reported_loss_usd_min": null,
+    "reported_loss_usd_max": null,
+    "reported_loss_text": "Metis publishes no USD loss total and says actual losses are still being assessed. It reports 25,975 METIS minted without authorization, about 12,054.14 METIS not cleared by the December 20 upgrade, and, separately, an estimated bridge reserve shortfall of about 12,025.04 METIS assuming every METIS on Andromeda must be redeemable. Metis states the uncleared amount and the shortfall must not be added together.",
+    "reported_loss_assets": [
+      "metis"
+    ],
+    "usd_valuation_date": null,
+    "loss_amount_basis": "reported_by_project",
+    "amount_confidence": "high",
+    "amount_note": "Asset amounts are Metis's own on-chain accounting as of December 20, 2026, 05:38 UTC. The December 16 unauthorized minting of m.USDC, m.USDT, WETH, m.DAI, m.WBTC and m.BUSD was burned in equivalent amounts in the same block when withdrawal requests were initiated, and none of the 14 related messages was executed on Ethereum, so those notional amounts are not recorded as loss and must not be added to the METIS figures.",
+    "amount_claims": [
+      {
+        "amount_text": "25,975 METIS minted without authorization in six transactions on December 15, 2026",
+        "amount_usd_text": null,
+        "source_id": "bir_src_000479",
+        "basis": "first-party incident update",
+        "usd_valuation_date": null,
+        "notes": "13,920.86 METIS was later cleared from eight associated addresses; about 12,054.14 METIS, including network fees, was not cleared."
+      },
+      {
+        "amount_text": "Estimated bridge reserve shortfall of about 12,025.04 METIS under a full-redemption scenario",
+        "amount_usd_text": null,
+        "source_id": "bir_src_000480",
+        "basis": "first-party incident update",
+        "usd_valuation_date": null,
+        "notes": "Accounts for the existing accounting surplus and excludes blocked withdrawal requests. Metis states this differs from the uncleared amount and the two must not be added together."
+      }
+    ],
+    "recovery_status": "partial_recovery",
+    "reimbursement_status": "not_announced",
+    "restart_status": "paused",
+    "current_outcome": "paused_long_term",
+    "is_unresolved": true,
+    "unresolved_reason": [
+      "The official bridge remains suspended and Metis has not determined a timeline for restoring service.",
+      "A METIS reserve shortfall remains under Metis's full-redemption scenario, and the full impact on users and affected protocols is still being assessed.",
+      "Metis identifies node validation gaps involving transaction origin, sender identity, sequencer signatures and authorization checks, but says the specific relationship between those vulnerabilities and the incident remains under investigation."
+    ],
+    "affected_chains": [
+      "ethereum",
+      "metis"
+    ],
+    "affected_assets": [
+      "metis",
+      "usdc",
+      "usdt",
+      "weth",
+      "dai",
+      "wbtc",
+      "busd"
+    ],
+    "attack_vector_category": "message_verification_failure",
+    "postmortem_available": "partial",
+    "known_unknowns": [
+      "Who carried out the unauthorized minting; Metis notes that fund movements alone do not establish that the cleared addresses' holders were involved.",
+      "The actual loss to users and protocols, and how much of the transferred METIS may be recoverable.",
+      "When, and on what terms, the bridge reopens and pending cross-chain transactions are settled."
+    ],
+    "conflicting_claims": [
+      {
+        "claim": "Metis's December 15 notice said user assets remained safe with no indication of loss or compromise.",
+        "resolution": "Metis's own December 20 update supersedes it, confirming unauthorized minting and transfers out. This record follows the later first-party accounting and keeps the earlier statement as part of the timeline.",
+        "source_id": "bir_src_000478"
+      }
+    ],
+    "notes": "Reserves on Ethereum were not directly drained: the bridge blocked 14 related messages and released no assets against them. The harm recorded here is unauthorized issuance on Andromeda, the resulting reserve shortfall, and the indefinite suspension of the official bridge. Andromeda itself continues to operate, and Metis says holders do not need to migrate or exchange assets.",
+    "duplicate_of": null,
+    "merged_into": null,
+    "split_from": null,
+    "split_reason": null
   }
 ]
