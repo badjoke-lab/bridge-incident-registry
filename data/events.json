@@ -9700,5 +9700,98 @@
     "notes": "The notes don't prove native deposits, withdrawals or swaps resumed. December 18 secondary reporting said deposits and withdrawals were live, but that post couldn't be read directly, so restart status stays paused.",
     "duplicate_of": null,
     "merged_into": null
+  },
+  {
+    "id": "bir_ev_000296",
+    "bridge_id": "bir_bridge_000071",
+    "incident_id": "bir_inc_000071",
+    "event_type": "bridge_paused",
+    "event_date": "2026-12-15",
+    "event_date_precision": "day",
+    "title": "Metis suspends the official bridge after a chain reorganization",
+    "description": "During routine monitoring Metis identified a chain reorganization on Andromeda and temporarily suspended bridge operations as a precaution while it investigated. The notice said mainnet continued to operate normally and that, based on the assessment at the time, user assets remained safe with no indication of loss or compromise. Metis's December 20 update later superseded that assessment.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "major",
+    "status_effect": "paused",
+    "source_count": 1,
+    "sort_order": 20,
+    "amount_text": null,
+    "recovered_amount_text": null,
+    "reimbursement_status": "not_announced",
+    "restart_status": "paused",
+    "affected_chains": [
+      "ethereum",
+      "metis"
+    ],
+    "affected_assets": [
+      "metis"
+    ],
+    "notes": null,
+    "duplicate_of": null,
+    "merged_into": null
+  },
+  {
+    "id": "bir_ev_000297",
+    "bridge_id": "bir_bridge_000071",
+    "incident_id": "bir_inc_000071",
+    "event_type": "exploit_occurred",
+    "event_date": "2026-12-15",
+    "event_date_precision": "day",
+    "title": "Unauthorized minting creates 25,975 METIS on Andromeda",
+    "description": "On-chain records in Metis's December 20 accounting show six unauthorized minting transactions created 25,975 METIS on December 15, 2026. On December 16, six additional bridged assets were minted without authorization alongside withdrawal requests and burned in equivalent amounts in the same block; the team revised the node's transaction-origin, sender, sequencer-signature and authorization validation rules that day. Metis says the node software did not verify transaction origin during certain block import processes and related checks did not adequately validate sender identities, while the specific relationship to the incident remains under investigation.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "critical",
+    "status_effect": "paused",
+    "source_count": 1,
+    "sort_order": 10,
+    "amount_text": "25,975 METIS minted without authorization; six other bridged assets minted and burned in equivalent amounts, with no Ethereum release",
+    "recovered_amount_text": null,
+    "reimbursement_status": "not_announced",
+    "restart_status": "paused",
+    "affected_chains": [
+      "ethereum",
+      "metis"
+    ],
+    "affected_assets": [
+      "metis"
+    ],
+    "notes": "The December 16 notional amounts (including about 3.86 million m.USDC and 405.11 WETH) are not loss: none of the 14 related messages was executed on Ethereum.",
+    "duplicate_of": null,
+    "merged_into": null
+  },
+  {
+    "id": "bir_ev_000298",
+    "bridge_id": "bir_bridge_000071",
+    "incident_id": "bir_inc_000071",
+    "event_type": "incident_report_published",
+    "event_date": "2026-12-20",
+    "event_date_precision": "day",
+    "title": "Metis confirms unauthorized minting, clears 13,920.86 METIS and reports a reserve shortfall",
+    "description": "Metis's December 20 update confirmed the unauthorized minting and said some affected METIS had been transferred out. The Ethereum cross-chain message contract had been paused on December 17 and 14 related messages blocked, with no assets released against them; all Ethereum containment was reviewed and executed by the 6-of-8 Security Council multisig. A December 20 upgrade at Andromeda block 23,552,355 cleared 13,920.86 METIS from eight associated addresses, 53.59% of the unauthorized total, with an equivalent supply reduction. About 12,054.14 METIS was not cleared, and Metis separately estimates a bridge reserve shortfall of about 12,025.04 METIS under full redemption, warning the two figures must not be added. Andromeda keeps producing blocks, pending cross-chain transactions should not be resubmitted, and no restoration timeline has been determined.",
+    "confidence": "high",
+    "record_maturity": "reviewed",
+    "update_status": "current",
+    "impact_level": "major",
+    "status_effect": "paused",
+    "source_count": 1,
+    "sort_order": 30,
+    "amount_text": "About 12,025.04 METIS estimated reserve shortfall; actual losses still being assessed",
+    "recovered_amount_text": "13,920.86 METIS cleared from eight associated addresses in the December 20 upgrade",
+    "reimbursement_status": "not_announced",
+    "restart_status": "paused",
+    "affected_chains": [
+      "ethereum",
+      "metis"
+    ],
+    "affected_assets": [
+      "metis"
+    ],
+    "notes": null,
+    "duplicate_of": null,
+    "merged_into": null
   }
 ]

@@ -273,5 +273,11 @@
     "aliases": [
       "ApeCoin"
     ]
+  },
+  "metis": {
+    "display_name": "METIS",
+    "aliases": [
+      "Metis"
+    ]
   }
 }
