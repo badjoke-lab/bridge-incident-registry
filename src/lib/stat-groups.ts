@@ -29,10 +29,11 @@ export function groupIncidents(
 }
 
 // A link into the incident registry's own filter, but only when that filter
-// can actually represent the value. The registry toolbar offers the declared
-// enum values, while the canonical records also carry reviewed values outside
-// those lists; handing the filter a value its <select> does not contain would
-// silently clear the control and show the whole registry instead of this set.
+// can actually represent the value. Callers pass the options the toolbar
+// really offers (src/lib/filter-options.ts, derived from the records), so
+// every recorded value qualifies today; the guard stays because handing the
+// filter a value its <select> does not contain would silently clear the
+// control and show the whole registry instead of this set.
 export function incidentFilterHref(
   parameter: string,
   value: string,
