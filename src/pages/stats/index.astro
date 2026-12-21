@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import IncidentGroupList from "../../components/IncidentGroupList.astro";
 import { registryData } from "../../lib/data";
+import { byIncidentDate } from "../../lib/stat-groups";
+import type { IncidentCase } from "../../lib/types";
 import { formatDateWithPrecision } from "../../lib/format";
 import "../../styles/registry.css";
 
@@ -23,8 +26,11 @@ const money = (value: number) => new Intl.NumberFormat("en-US", { style: "curren
 
 const numericLossIncidents = incidents.filter((incident) => typeof incident.reported_loss_usd === "number" && Number.isFinite(incident.reported_loss_usd));
 const recordedLossTotal = numericLossIncidents.reduce((sum, incident) => sum + (incident.reported_loss_usd ?? 0), 0);
-const majorIncidents = incidents.filter((incident) => incident.is_major_incident === true).length;
-const unresolvedIncidents = incidents.filter((incident) => incident.is_unresolved === true).length;
+const majorIncidentRecords = incidents.filter((incident) => incident.is_major_incident === true);
+const majorIncidents = majorIncidentRecords.length;
+const incidentsNotFlaggedMajor = incidents.filter((incident) => incident.is_major_incident !== true).sort(byIncidentDate);
+const unresolvedIncidentRecords = incidents.filter((incident) => incident.is_unresolved === true).sort(byIncidentDate);
+const unresolvedIncidents = unresolvedIncidentRecords.length;
 const reimbursementHistory = incidents.filter((incident) =>
   incident.reimbursement_status === "announced"
   || incident.reimbursement_status === "in_progress"
@@ -53,8 +59,10 @@ for (const event of events) {
   eventDatesByIncident.set(event.incident_id, dates);
 }
 const dayMs = 86_400_000;
-const timelineBuckets = new Map<string, number>([
-  ["1 day", 0], ["2–7 days", 0], ["8–30 days", 0], ["31–90 days", 0], ["91+ days", 0], ["No later recorded event", 0]
+// The buckets hold their incidents, not just a tally, so the table's count
+// and the list under it cannot drift apart.
+const timelineBuckets = new Map<string, IncidentCase[]>([
+  ["1 day", []], ["2–7 days", []], ["8–30 days", []], ["31–90 days", []], ["91+ days", []], ["No later recorded event", []]
 ]);
 for (const incident of incidents) {
   const incidentTime = Date.parse(`${incident.incident_date}T00:00:00Z`);
@@ -63,21 +71,26 @@ for (const incident of incidents) {
     .filter((time) => Number.isFinite(time) && time > incidentTime)
     .sort((a, b) => a - b);
   if (!later.length) {
-    timelineBuckets.set("No later recorded event", (timelineBuckets.get("No later recorded event") ?? 0) + 1);
+    timelineBuckets.get("No later recorded event")?.push(incident);
     continue;
   }
   const days = Math.max(1, Math.round((later[0] - incidentTime) / dayMs));
   const bucket = days === 1 ? "1 day" : days <= 7 ? "2–7 days" : days <= 30 ? "8–30 days" : days <= 90 ? "31–90 days" : "91+ days";
-  timelineBuckets.set(bucket, (timelineBuckets.get(bucket) ?? 0) + 1);
+  timelineBuckets.get(bucket)?.push(incident);
 }
 
 const primaryEvidence = evidence.filter((source) => source.is_primary === true).length;
 const tier1Evidence = evidence.filter((source) => source.source_tier === "tier_1").length;
 const archivedEvidence = evidence.filter((source) => Boolean(source.archived_url)).length;
 const incidentPrimaryIds = new Set(evidence.filter((source) => source.incident_id && source.is_primary === true).map((source) => source.incident_id));
-const incidentsWithoutPrimary = incidents.filter((incident) => !incidentPrimaryIds.has(incident.id)).length;
-const incidentsWithUnknowns = incidents.filter((incident) => (incident.known_unknowns?.length ?? 0) > 0).length;
-const incidentsWithConflicts = incidents.filter((incident) => (incident.conflicting_claims?.length ?? 0) > 0).length;
+const incidentsWithoutPrimaryRecords = incidents.filter((incident) => !incidentPrimaryIds.has(incident.id)).sort(byIncidentDate);
+const incidentsWithoutPrimary = incidentsWithoutPrimaryRecords.length;
+const incidentsWithUnknownRecords = incidents.filter((incident) => (incident.known_unknowns?.length ?? 0) > 0).sort(byIncidentDate);
+const incidentsWithUnknowns = incidentsWithUnknownRecords.length;
+const incidentsWithConflictRecords = incidents.filter((incident) => (incident.conflicting_claims?.length ?? 0) > 0).sort(byIncidentDate);
+const incidentsWithConflicts = incidentsWithConflictRecords.length;
+const multiChainIncidents = incidents.filter((incident) => new Set(incident.affected_chains ?? []).size > 1).length;
+const largestChain = chainBreakdown[0];
 
 // Bridge records that no incident breakdown above can describe. Listing them
 // here keeps the coverage boundary visible instead of leaving these records
@@ -96,13 +109,25 @@ const withoutIncidentStatuses = countBy(bridgesWithoutIncident, (bridge) => brid
   .map(([status, count]) => `${count} ${humanize(status).toLowerCase()}`)
   .join(", ");
 
-type Breakdown = { title: string; rows: [string, number][]; note: string };
-const table = (title: string, rows: [string, number][], note: string): Breakdown => ({ title, rows, note });
+// Recovery, reimbursement, and attack category are broken down again on the
+// incident statistics page, where every value already carries its full list
+// of records. These rows link to that list rather than printing the same
+// lists a second time. Attack "unknown" has no list there, on purpose, so
+// its row stays plain text. Affected chains get no record lists at all; the
+// page says why.
+type BreakdownRow = { label: string; value: number; href?: string };
+type Breakdown = { title: string; rows: BreakdownRow[]; note: string };
+const linkedRows = (rows: [string, number][], anchor: string, linkUnknown = true): BreakdownRow[] =>
+  rows.map(([name, value]) => ({
+    label: humanize(name),
+    value,
+    href: linkUnknown || name !== "unknown" ? `/stats/incident-statistics/#${anchor}-${name}` : undefined
+  }));
 const breakdowns: Breakdown[] = [
-  table("Recovery status", recoveryBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical incident recovery_status values."),
-  table("Reimbursement status", reimbursementBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical incident reimbursement_status values."),
-  table("Attack vectors", attackBreakdown.map(([name, value]) => [humanize(name), value]), "Canonical attack_vector_category values."),
-  table("Affected chains", chainBreakdown.map(([name, value]) => [humanize(name), value]), "Incident appearances by affected chain; one incident may count toward multiple chains.")
+  { title: "Recovery status", rows: linkedRows(recoveryBreakdown, "recovery"), note: "Canonical incident recovery_status values. Each value links to its records on the incident statistics page." },
+  { title: "Reimbursement status", rows: linkedRows(reimbursementBreakdown, "reimbursement"), note: "Canonical incident reimbursement_status values. Each value links to its records on the incident statistics page." },
+  { title: "Attack vectors", rows: linkedRows(attackBreakdown, "attack", false), note: "Canonical attack_vector_category values. Each recorded category links to its records on the incident statistics page; records with no category recorded are counted here but not grouped there." },
+  { title: "Affected chains", rows: chainBreakdown.map(([name, value]) => ({ label: humanize(name), value })), note: "Incident appearances by affected chain; one incident may count toward multiple chains." }
 ];
 ---
 <BaseLayout
@@ -127,6 +152,11 @@ const breakdowns: Breakdown[] = [
       <div class="stat"><div class="stat-value">{majorIncidents}</div><div class="stat-label">Major incidents</div></div>
       <div class="stat"><div class="stat-value">{unresolvedIncidents}</div><div class="stat-label">Unresolved incidents</div></div>
     </div>
+    <p>The unresolved figure is the one worth opening: {unresolvedIncidents} of {incidents.length} incidents still have no final outcome recorded, which is a statement about the evidence as much as about the bridges. The major-incident flag separates far less, since it covers {majorIncidents} of {incidents.length} records, so the shorter and more honest list is the records that do not carry it. Not being flagged major is a registry classification, not a finding that little was lost.</p>
+    <IncidentGroupList groups={[
+      { id: "unresolved-incidents", label: "Unresolved incidents", incidents: unresolvedIncidentRecords, filterHref: "/incidents/?unresolved=true" },
+      { id: "not-flagged-major", label: "Not flagged as a major incident", incidents: incidentsNotFlaggedMajor }
+    ]} />
   </section>
 
   <section class="detail-two-column" aria-labelledby="loss-heading">
@@ -135,18 +165,20 @@ const breakdowns: Breakdown[] = [
       <h2 id="loss-heading">Loss coverage</h2>
       <p class="stat-value">{money(recordedLossTotal)}</p>
       <p>Sum of canonical numeric <code>reported_loss_usd</code> values for {numericLossIncidents.length} of {incidents.length} incidents ({pct(numericLossIncidents.length, incidents.length)} coverage).</p>
-      <p class="muted">This total does not infer missing values, resolve conflicting claims, or claim to represent every bridge loss.</p>
+      <p class="muted">This total does not infer missing values, resolve conflicting claims, or claim to represent every bridge loss. The <a href="/stats/incident-statistics/#loss-not-recorded">incidents with no numeric value</a> are listed by name on the incident statistics page, next to the largest recorded losses.</p>
     </article>
     <article class="detail-panel">
       <div class="kicker">Outcome coverage</div>
       <h2>Reimbursement history</h2>
       <p class="stat-value">{reimbursementHistory}</p>
-      <p>Incidents with an explicit reimbursement status of announced, in progress, completed, partial, or denied in the canonical incident record.</p>
+      <p>Incidents with an explicit reimbursement status of announced, in progress, completed, partial, or denied in the canonical incident record. The reimbursement breakdown below links each of those states to its own records, so this combined figure can be taken apart again.</p>
     </article>
   </section>
 
   <section aria-labelledby="breakdown-heading">
     <h2 id="breakdown-heading">Outcome, vector, and chain breakdowns</h2>
+    <p>Recovery, reimbursement, and attack category are the same breakdowns the incident statistics page publishes with a full record list under every value, so the values here link straight to those lists instead of repeating them. Sharing a recorded category or status is all the records in one of those lists are claimed to share; it does not mean the same attacker, the same code, or the same underlying cause.</p>
+    <p>Affected chains are left as counts on purpose. {multiChainIncidents} of {incidents.length} incidents name more than one chain and {largestChain ? `${humanize(largestChain[0])} alone appears in ${largestChain[1]}` : "the largest chain dominates"}, so a chain-by-chain index would mostly reprint the same records under headings that look like a relationship the evidence does not support. The chains each incident touched are on its own page, and every incident is listed by year on the <a href="/stats/incident-statistics/#years-heading">incident statistics page</a>.</p>
     <div class="detail-two-column">
       {breakdowns.map((group, index) => {
         const descriptionId = `stats-breakdown-${index + 1}-result-count`;
@@ -158,7 +190,7 @@ const breakdowns: Breakdown[] = [
               <table class="registry-table" aria-describedby={descriptionId}>
                 <caption class="sr-only">{group.title} incident distribution</caption>
                 <thead><tr><th scope="col">Value</th><th scope="col">Incidents</th><th scope="col">Share</th></tr></thead>
-                <tbody>{group.rows.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td><td>{pct(value, incidents.length)}</td></tr>)}</tbody>
+                <tbody>{group.rows.map((row) => <tr><th scope="row">{row.href ? <a href={row.href}>{row.label}</a> : row.label}</th><td>{row.value}</td><td>{pct(row.value, incidents.length)}</td></tr>)}</tbody>
               </table>
             </div>
           </article>
@@ -175,9 +207,11 @@ const breakdowns: Breakdown[] = [
       <table class="registry-table" aria-describedby="stats-timeline-result-count">
         <caption class="sr-only">First later recorded lifecycle event timing distribution</caption>
         <thead><tr><th scope="col">Timing</th><th scope="col">Incidents</th><th scope="col">Share</th></tr></thead>
-        <tbody>{[...timelineBuckets.entries()].map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td><td>{pct(value, incidents.length)}</td></tr>)}</tbody>
+        <tbody>{[...timelineBuckets.entries()].map(([label, records], index) => <tr><th scope="row">{records.length ? <a href={`#follow-up-${index + 1}`}>{label}</a> : label}</th><td>{records.length}</td><td>{pct(records.length, incidents.length)}</td></tr>)}</tbody>
       </table>
     </div>
+    <p>This breakdown exists only here, so its records are listed here in full. "No later recorded event" is the row to read carefully: it means this registry holds no linked event dated after the incident, which can mean nothing further happened, that what happened was never published, or that the record has not caught up yet. The list makes that distinction checkable case by case instead of leaving it as a single number.</p>
+    <IncidentGroupList groups={[...timelineBuckets.entries()].map(([label, records], index) => ({ id: `follow-up-${index + 1}`, label, incidents: [...records].sort(byIncidentDate) }))} />
   </section>
 
   <section aria-labelledby="quality-heading">
@@ -190,6 +224,12 @@ const breakdowns: Breakdown[] = [
       <div class="stat"><div class="stat-value">{incidentsWithUnknowns}</div><div class="stat-label">Incidents with known unknowns</div></div>
       <div class="stat"><div class="stat-value">{incidentsWithConflicts}</div><div class="stat-label">Incidents with conflicting claims</div></div>
     </div>
+    <p>Two of these figures name a small, specific set of records, so they are listed rather than described: the incidents this registry could not support with a primary source, and the incidents where sources disagree and the record keeps the disagreement instead of picking a winner.{incidentsWithUnknowns === incidents.length ? ` Known unknowns are different — all ${incidents.length} incidents carry at least one, so that list would be the whole incident registry, and it is already published as one.` : ""}</p>
+    <IncidentGroupList groups={[
+      { id: "without-primary-evidence", label: "Incidents without primary evidence", incidents: incidentsWithoutPrimaryRecords },
+      { id: "conflicting-claims", label: "Incidents with conflicting claims", incidents: incidentsWithConflictRecords },
+      ...(incidentsWithUnknowns === incidents.length ? [] : [{ id: "known-unknowns", label: "Incidents with known unknowns", incidents: incidentsWithUnknownRecords }])
+    ]} />
     <p class="muted">Latest canonical verification date: {latestVerifiedAt ?? "Unknown"}. Definitions and evidence rules are documented in <a href="/methodology/">Methodology</a>.</p>
   </section>
 
