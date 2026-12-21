@@ -2,7 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import IncidentGroupList from "../../../components/IncidentGroupList.astro";
 import { registryData } from "../../../lib/data";
-import { attackVectorCategories, currentOutcomes, incidentTypes, recoveryStatuses, reimbursementStatuses, restartStatuses } from "../../../lib/enums";
+import { incidentFilterOptions } from "../../../lib/filter-options";
 import { byIncidentDate, groupIncidents, incidentFilterHref } from "../../../lib/stat-groups";
 import type { IncidentCase } from "../../../lib/types";
 import "../../../styles/registry.css";
@@ -87,14 +87,14 @@ const listedRows = (group: Breakdown) =>
 const unknownCount = (group: Breakdown) =>
   group.rows.find((row) => row.value === "unknown")?.incidents.length ?? 0;
 const causeBreakdowns: Breakdown[] = [
-  breakdown("Attack vector category", "attack", "Canonical attack_vector_category: the failure or compromise route assigned to the incident during evidence review. Unknown means no category is recorded in the canonical record.", (incident) => incident.attack_vector_category, "attack", attackVectorCategories, false),
-  breakdown("Incident type", "type", "Canonical incident_type: the kind of incident case, as classified in the canonical record.", (incident) => incident.incident_type, "type", incidentTypes)
+  breakdown("Attack vector category", "attack", "Canonical attack_vector_category: the failure or compromise route assigned to the incident during evidence review. Unknown means no category is recorded in the canonical record.", (incident) => incident.attack_vector_category, "attack", incidentFilterOptions.attack, false),
+  breakdown("Incident type", "type", "Canonical incident_type: the kind of incident case, as classified in the canonical record.", (incident) => incident.incident_type, "type", incidentFilterOptions.type)
 ];
 const aftermathBreakdowns: Breakdown[] = [
-  breakdown("Recovery status", "recovery", "Canonical recovery_status: how much of the lost value the record shows as recovered.", (incident) => incident.recovery_status, "recovery", recoveryStatuses),
-  breakdown("Reimbursement status", "reimbursement", "Canonical reimbursement_status: the state of user reimbursement recorded for the incident.", (incident) => incident.reimbursement_status, "reimbursement", reimbursementStatuses),
-  breakdown("Restart status", "restart", "Canonical restart_status: whether and how bridge operation resumed after the incident.", (incident) => incident.restart_status, "restart", restartStatuses),
-  breakdown("Current outcome", "outcome", "Canonical current_outcome: the bridge's recorded state after the incident, at the latest review.", (incident) => incident.current_outcome, "outcome", currentOutcomes)
+  breakdown("Recovery status", "recovery", "Canonical recovery_status: how much of the lost value the record shows as recovered.", (incident) => incident.recovery_status, "recovery", incidentFilterOptions.recovery),
+  breakdown("Reimbursement status", "reimbursement", "Canonical reimbursement_status: the state of user reimbursement recorded for the incident.", (incident) => incident.reimbursement_status, "reimbursement", incidentFilterOptions.reimbursement),
+  breakdown("Restart status", "restart", "Canonical restart_status: whether and how bridge operation resumed after the incident.", (incident) => incident.restart_status, "restart", incidentFilterOptions.restart),
+  breakdown("Current outcome", "outcome", "Canonical current_outcome: the bridge's recorded state after the incident, at the latest review.", (incident) => incident.current_outcome, "outcome", incidentFilterOptions.outcome)
 ];
 ---
 <BaseLayout
